@@ -1,0 +1,109 @@
+{
+  "ttsModel": "eleven_v3",
+  "fallbackTtsModel": "eleven_multilingual_v2",
+  "sttModel": "scribe_v2",
+  "musicModel": "music_v2_5",
+  "sfxModel": "eleven_text_to_sound_v2",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 0.92
+  },
+  "voices": {
+    "tr": {
+      "id": "5nr6ATQepuidiLb6OT3B",
+      "name": "Ozan Karaca - Rich, Warm and Calm",
+      "source": "library",
+      "publicOwnerId": "b1b6a09377af17c20b71232c750d0f5df27e2e5dc69dc58a501f87596556d541",
+      "selection": {
+        "method": "speech-to-text word error rate on line 1 and a pronunciation probe, key words, confidence, pace",
+        "candidates": [
+          {
+            "name": "Ozan Karaca - Rich, Warm and Calm",
+            "id": "5nr6ATQepuidiLb6OT3B",
+            "score": 208.2,
+            "werLine1": 0,
+            "werProbe": 0,
+            "wordsPerSecond": 1.98
+          },
+          {
+            "name": "Anıl - Confident and Deep",
+            "id": "ofQMjNtcynuAhnmRj6gB",
+            "score": 204.9,
+            "werLine1": 0,
+            "werProbe": 0,
+            "wordsPerSecond": 1.68
+          },
+          {
+            "name": "Aykut Ertuğrul - Friendly, Soft and Calm",
+            "id": "E38heb42yln7Ox5qE9i9",
+            "score": 167,
+            "werLine1": 0,
+            "werProbe": 0.154,
+            "wordsPerSecond": 1.73
+          }
+        ]
+      }
+    },
+    "en": {
+      "id": "auq43ws1oslv0tO4BDa7",
+      "name": "Adam Stone - Smooth and Relaxed",
+      "source": "library",
+      "publicOwnerId": "4baf3553f3f179389c6aafc6ee6c379fffeaac5c23b45594520b34f3da96c825",
+      "selection": {
+        "method": "speech-to-text word error rate on line 1 and a pronunciation probe, key words, confidence, pace",
+        "candidates": [
+          {
+            "name": "Adam Stone - Smooth and Relaxed",
+            "id": "auq43ws1oslv0tO4BDa7",
+            "score": 177,
+            "werLine1": 0,
+            "werProbe": 0.071,
+            "wordsPerSecond": 2.22
+          },
+          {
+            "name": "Sally Ford - Warm, Friendly and British",
+            "id": "kBag1HOZlaVBH7ICPE8x",
+            "score": 175.2,
+            "werLine1": 0,
+            "werProbe": 0.071,
+            "wordsPerSecond": 2.07
+          },
+          {
+            "name": "Declan Sage - Wise and Captivating",
+            "id": "kqVT88a5QfII1HNAEPTJ",
+            "score": 171.6,
+            "werLine1": 0,
+            "werProbe": 0.071,
+            "wordsPerSecond": 1.79
+          }
+        ]
+      }
+    }
+  },
+  "musicPrompt": "Cinematic ambient score for a premium architectural lighting film, about 85 seconds, no vocals. Opens quiet and slightly cold with sparse low piano and soft room tone. Around 0:08 a gentle Anatolian ney melody enters over warm strings, reverent and timeless. Around 0:16 the music opens up with soft modern piano, warm pads and a light pulse, hopeful and elegant, around 72 BPM. Builds gradually through the middle with fuller strings, never loud or epic. Near the end a slow swell, then resolves into a calm warm final chord that rings out under the logo.",
+  "sfx": {
+    "room": {
+      "text": "muffled distant city traffic heard from inside a closed room, low hum of fluorescent light",
+      "seconds": 8,
+      "loop": true
+    },
+    "stone": {
+      "text": "quiet reverberant stone interior, faint birdsong outside, soft wind",
+      "seconds": 8,
+      "loop": true
+    },
+    "shimmer": {
+      "text": "soft airy shimmer as light turns on, subtle and elegant",
+      "seconds": 2,
+      "loop": false
+    },
+    "swell": {
+      "text": "gentle warm swell with a soft glassy chime",
+      "seconds": 3,
+      "loop": false
+    }
+  }
+}
