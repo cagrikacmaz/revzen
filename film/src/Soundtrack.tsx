@@ -4,7 +4,7 @@ import type { Lang } from './copy';
 import type { AudioAvailability } from './Film';
 import { MUSIC_PATH, sfxPath, voPath } from './media';
 import { clamp01, sec } from './lib/motion';
-import type { Schedule } from './timing';
+import { FPS, type Schedule } from './timing';
 
 const MUSIC_LEVEL = 0.5;
 /** Music sits at this fraction of its level while a narration line plays. */
@@ -30,9 +30,10 @@ function duckEnvelope(frame: number, schedule: Schedule): number {
   return duck;
 }
 
-function Music({ schedule }: { schedule: Schedule }) {
-  const frame = useCurrentFrame();
-  const fadeIn = clamp01(frame / sec(1.5));
+function Music({ schedule, offset }: { schedule: Schedule; offset: number }) {
+  const local = useCurrentFrame();
+  const frame = local + offset;
+  const fadeIn = clamp01(local / sec(1.5));
   const fadeOut = clamp01((schedule.total - frame) / sec(3));
   const duck = 1 - (1 - DUCK_TO) * duckEnvelope(frame, schedule);
   return <Audio src={staticFile(MUSIC_PATH)} volume={MUSIC_LEVEL * fadeIn * fadeOut * duck} />;
@@ -49,11 +50,14 @@ export function Soundtrack({ lang, schedule, audio }: { lang: Lang; schedule: Sc
   const [s1, s2, s3, , , , , , s9] = schedule.scenes;
   const bed1 = s1.duration + sec(0.6);
   const bed2 = s2.duration + sec(0.6);
+  const musicDelay = Math.max(0, schedule.total - Math.floor(audio.musicSeconds * FPS));
   return (
     <>
       {audio.music && (
-        <Sequence name="music" durationInFrames={schedule.total}>
-          <Music schedule={schedule} />
+        // The track is sized for the Turkish cut. If a film runs longer, the music starts
+        // later so its final chord still lands on the last frame.
+        <Sequence name="music" from={musicDelay} durationInFrames={schedule.total - musicDelay}>
+          <Music schedule={schedule} offset={musicDelay} />
         </Sequence>
       )}
       {schedule.scenes.map((s, i) =>

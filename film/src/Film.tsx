@@ -38,6 +38,8 @@ const SCENES: Record<SceneKey, ComponentType<SceneProps>> = {
 export type AudioAvailability = {
   vo: boolean[];
   music: boolean;
+  /** Length of the music file in seconds (0 when missing). */
+  musicSeconds: number;
   sfx: Record<SfxName, boolean>;
 };
 
@@ -57,13 +59,15 @@ export const calculateFilmMetadata: CalculateMetadataFunction<FilmProps> = async
     lines.map((line, i) => (vo[i] ? audioSeconds(voPath(props.lang, i)) : Promise.resolve(estimateVoSeconds(line, props.lang)))),
   );
   const schedule = buildSchedule(voSeconds);
+  const music = files.has(MUSIC_PATH);
+  const musicSeconds = music ? await audioSeconds(MUSIC_PATH) : 0;
   const sfx = Object.fromEntries(SFX.map((n) => [n, files.has(sfxPath(n))])) as Record<SfxName, boolean>;
   return {
     durationInFrames: schedule.total,
     props: {
       ...props,
       schedule,
-      audio: { vo, music: files.has(MUSIC_PATH), sfx },
+      audio: { vo, music, musicSeconds, sfx },
       voSource: vo.every(Boolean) ? 'audio' : 'estimate',
     },
   };

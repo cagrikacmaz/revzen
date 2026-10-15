@@ -127,6 +127,13 @@ export function CeilingRoom({
           <stop offset="0" stopColor="#c9d6e8" stopOpacity={0.22} />
           <stop offset="1" stopColor="#c9d6e8" stopOpacity={0.03} />
         </linearGradient>
+        <linearGradient id={`${id}-reach`} x1="0" y1={beamEnd - 70} x2="0" y2={beamEnd} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id={`${id}-reachmask`} maskUnits="userSpaceOnUse" x="-200" y="0" width="1040" height="420">
+          <rect x="-200" y="0" width="1040" height="420" fill={`url(#${id}-reach)`} />
+        </mask>
         <clipPath id={`${id}-room`}>
           <rect x="0" y={CEIL} width="640" height={FLOOR_FRONT - CEIL} />
         </clipPath>
@@ -209,7 +216,7 @@ export function CeilingRoom({
 
         {/* Beam */}
         {d > 0 && (
-          <g style={{ mixBlendMode: 'screen' }} clipPath={`url(#${id}-room)`}>
+          <g style={{ mixBlendMode: 'screen' }} clipPath={`url(#${id}-room)`} mask={reach < 1 ? `url(#${id}-reachmask)` : undefined}>
             <polygon points={pts(beam)} fill={`url(#${id}-beam)`} opacity={beamAlpha} filter={`url(#${id}-b4)`} />
             <polygon points={pts(core)} fill={light} opacity={beamAlpha * 0.12} filter={`url(#${id}-b16)`} />
           </g>

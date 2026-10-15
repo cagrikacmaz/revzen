@@ -6,7 +6,7 @@ import { COPY } from '../copy';
 import type { SceneProps } from '../Film';
 import { ramp, sec } from '../lib/motion';
 import { C } from '../theme';
-import { dayClock } from './Day';
+import { clamp01 } from '../lib/motion';
 
 const SCALE = 1.24;
 const LEFT = 488;
@@ -14,11 +14,23 @@ const RIGHT = 1432;
 const CY = 440;
 const HALF_W = 692 * SCALE * 0.5;
 
+/**
+ * Day clock for the comparison: it passes noon early and lingers in the afternoon,
+ * where the two panels differ most (at noon both beams fall straight down).
+ */
+function comparisonClock(frame: number, duration: number) {
+  const t = clamp01(frame / duration);
+  const k = 9;
+  const t0 = 0.35;
+  const s = (x: number) => 1 / (1 + Math.exp(-k * (x - t0)));
+  return 420 + 720 * ((s(t) - s(0)) / (s(1) - s(0)));
+}
+
 /** Scene 5: a colour-only panel next to Revzen, both running the same day. */
 export function Direction({ lang, duration }: SceneProps) {
   const f = useCurrentFrame();
   const copy = COPY[lang].direction;
-  const minutes = dayClock(f, sec(0.3), duration + sec(0.6), 420, 1140);
+  const minutes = comparisonClock(f, duration + sec(0.6));
   const dim = ramp(f, sec(3.0), sec(4.2));
   const labelY = CY + 214 * SCALE + 44;
   return (
