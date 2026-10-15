@@ -10,3 +10,10 @@ Thumbs.db
 artifacts/
 # No deck PDF is published until a new deck exists
 public/*.pdf
+
+# Film pipeline: secrets, generated audio and renders stay local
+film/.env
+film/node_modules/
+film/public/audio/
+film/audio-candidates/
+film/out/
