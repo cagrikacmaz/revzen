@@ -33,8 +33,9 @@ logged or written anywhere else.
 | `npm run render:tr` | Renders `out/revzen-tanitim-tr.mp4` and normalises it to about -14 LUFS |
 | `npm run render:en` | Renders `out/revzen-intro-en.mp4` the same way |
 | `npm run render:all` | Both renders |
+| `npm run render:vertical` | The 1080x1920 versions: `out/revzen-tanitim-tr-dikey.mp4` and `out/revzen-intro-en-vertical.mp4` |
 | `npm run film` | Audio (skipping existing files), then both renders |
-| `npm run stills` | Still frames from the middle of every scene into `out/stills/` |
+| `npm run stills` | Still frames from the middle of every scene into `out/stills/` (`-- vertical` for the 1080x1920 versions, `-- tr 4:0.2` for one scene at 20 %) |
 | `npm run check` | Typecheck plus the copy guard (no em dash, no prices or figures) |
 
 Rebuild everything from scratch:
@@ -46,8 +47,9 @@ npm run render:all
 
 ## Compositions
 
-`RevzenTR` and `RevzenEN`, 1920x1080 at 30 fps. Both use the same scene components; the
-language is a prop. Scene lengths come from the narration: each scene lasts
+`RevzenTR` and `RevzenEN`, 1920x1080 at 30 fps, plus `RevzenTR-Vertical` and
+`RevzenEN-Vertical` at 1080x1920. All four use the same scene components; the language is a
+prop and each scene re-lays itself out for portrait (`src/layout.ts`). Scene lengths come from the narration: each scene lasts
 `max(minimum, narration + 1.2 s)` and its line starts 0.4 s in (`src/timing.ts`). Without
 audio files the film falls back to word-rate estimates (2.4 words/s TR, 2.6 EN) and silence.
 
