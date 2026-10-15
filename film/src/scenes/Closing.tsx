@@ -8,12 +8,15 @@ import type { SceneProps } from '../Film';
 import { easeOut, lerp, ramp, sec } from '../lib/motion';
 import { SFX_CUES } from '../Soundtrack';
 import { C, FONT } from '../theme';
+import { useLayout } from '../layout';
 
 /** Scene 9: the lattice forms, light blooms through it, then wordmark and tagline. Everything is still for the last 2 s. */
 export function Closing({ lang, duration }: SceneProps) {
   const f = useCurrentFrame();
   const id = useUid('cl');
   const copy = COPY[lang].closing;
+  const { w, h, cx, portrait } = useLayout();
+  const dy = portrait ? 420 : 0;
   const at = (a: number, b: number) => ramp(f, sec(a), sec(b));
   const mark = SFX_CUES.swellAt;
 
@@ -36,8 +39,8 @@ export function Closing({ lang, duration }: SceneProps) {
             style={{
               position: 'absolute',
               left: 0,
-              width: 1920,
-              top: 548,
+              width: w,
+              top: 548 + dy,
               textAlign: 'center',
               fontFamily: FONT,
               fontWeight: 300,
@@ -52,8 +55,8 @@ export function Closing({ lang, duration }: SceneProps) {
           >
             REVZEN
           </div>
-          <Caption text={copy.tagline} from={sec(mark + 0.7)} to={hold + sec(10)} y={735} size={44} />
-          <Caption text={copy.concept} from={sec(mark + 1.2)} to={hold + sec(10)} y={1030} x={1920 - 64 - 600} width={600} align="right" size={20} opacity={0.45} />
+          <Caption text={copy.tagline} from={sec(mark + 0.7)} to={hold + sec(10)} y={735 + dy} size={44} />
+          <Caption text={copy.concept} from={sec(mark + 1.2)} to={hold + sec(10)} y={h - 50} x={w - 64 - 600} width={600} align="right" size={20} opacity={0.45} />
         </>
       }
     >
@@ -66,9 +69,9 @@ export function Closing({ lang, duration }: SceneProps) {
         <BlurFilter id={`${id}-b20`} blur={20} />
       </defs>
       <g style={{ mixBlendMode: 'screen' }}>
-        <circle cx="960" cy={y - 260 * scale} r={lerp(120, 900, bloom)} fill={`url(#${id}-bloom)`} opacity={bloom} />
+        <circle cx={cx} cy={y + dy - 260 * scale} r={lerp(120, 900, bloom)} fill={`url(#${id}-bloom)`} opacity={bloom} />
       </g>
-      <g transform={`translate(960 ${y.toFixed(1)}) scale(${scale.toFixed(4)})`}>
+      <g transform={`translate(${cx} ${(y + dy).toFixed(1)}) scale(${scale.toFixed(4)})`}>
         <LatticeWindow width={360} height={520} step={52} draw={draw} fill={fill} glow={0.4 + 0.6 * Math.max(bloom, 0.35)} />
       </g>
     </Stage>

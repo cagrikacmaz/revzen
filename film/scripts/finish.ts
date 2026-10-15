@@ -1,7 +1,7 @@
 /**
  * Normalises a rendered film to about -14 LUFS (two-pass ffmpeg loudnorm),
  * keeps the H.264 video stream as is, and checks the result with ffprobe.
- *   tsx scripts/finish.ts tr|en
+ *   tsx scripts/finish.ts tr|en|tr-vertical|en-vertical
  */
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -12,9 +12,14 @@ const FFMPEG: string = require('ffmpeg-static');
 const FFPROBE: string = require('ffprobe-static').path;
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const NAMES = { tr: 'revzen-tanitim-tr.mp4', en: 'revzen-intro-en.mp4' } as const;
+const NAMES = {
+  tr: 'revzen-tanitim-tr.mp4',
+  en: 'revzen-intro-en.mp4',
+  'tr-vertical': 'revzen-tanitim-tr-dikey.mp4',
+  'en-vertical': 'revzen-intro-en-vertical.mp4',
+} as const;
 const lang = process.argv[2] as keyof typeof NAMES;
-if (!NAMES[lang]) throw new Error('Usage: tsx scripts/finish.ts tr|en');
+if (!NAMES[lang]) throw new Error(`Usage: tsx scripts/finish.ts ${Object.keys(NAMES).join('|')}`);
 
 const raw = path.join(ROOT, 'out', 'raw', NAMES[lang]);
 const out = path.join(ROOT, 'out', NAMES[lang]);

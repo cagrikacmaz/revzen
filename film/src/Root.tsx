@@ -25,6 +25,26 @@ export function Root() {
         defaultProps={{ lang: 'en' }}
         calculateMetadata={calculateFilmMetadata}
       />
+      <Composition
+        id="RevzenTR-Vertical"
+        component={Film}
+        width={1080}
+        height={1920}
+        fps={FPS}
+        durationInFrames={FPS * 80}
+        defaultProps={{ lang: 'tr' }}
+        calculateMetadata={calculateFilmMetadata}
+      />
+      <Composition
+        id="RevzenEN-Vertical"
+        component={Film}
+        width={1080}
+        height={1920}
+        fps={FPS}
+        durationInFrames={FPS * 80}
+        defaultProps={{ lang: 'en' }}
+        calculateMetadata={calculateFilmMetadata}
+      />
     </>
   );
 }

@@ -32,6 +32,8 @@ export interface CeilingRoomProps {
   fixture?: number;
   /** Exterior city silhouettes, 0..1. */
   city?: number;
+  /** Also draw towers behind the room, visible above the ceiling (vertical framing). */
+  cityBehind?: boolean;
   /** Extra dimming of the whole room, 0..1 (1 = normal). */
   exposure?: number;
   /** How far the beam has travelled from the panel to the floor, 0..1. */
@@ -49,6 +51,7 @@ export function CeilingRoom({
   warmth = 1,
   fixture = 0,
   city = 0,
+  cityBehind = false,
   exposure = 1,
   reach = 1,
   pattern = 0,
@@ -149,7 +152,7 @@ export function CeilingRoom({
         <BlurFilter id={`${id}-b16`} blur={16} />
       </defs>
 
-      {city > 0 && <City opacity={city} />}
+      {city > 0 && <City opacity={city} behind={cityBehind} />}
 
       <g opacity={exposure}>
         {/* Interior */}
@@ -288,14 +291,14 @@ function SofaShape({ linen = '#000', linenDark = '#000', silhouette = false }: {
 }
 
 /** Distant towers seen past the section cut. Nothing they emit reaches inside. */
-function City({ opacity }: { opacity: number }) {
+function City({ opacity, behind }: { opacity: number; behind: boolean }) {
   const towers = Array.from({ length: 34 }, (_, i) => {
     const x = -980 + i * 78 + rand(i + 3) * 40;
     const w = 56 + rand(i + 11) * 70;
     const top = -260 + rand(i + 29) * 330;
     const far = rand(i + 41) > 0.5;
     return { x, w, top, far };
-  }).filter((b) => b.x + b.w < -30 || b.x > 670);
+  }).filter((b) => behind || b.x + b.w < -30 || b.x > 670);
   return (
     <g opacity={opacity}>
       {towers.map((b, i) => (

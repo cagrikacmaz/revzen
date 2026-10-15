@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useCurrentFrame } from 'remotion';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT } from '../theme';
 import { easeOut, ramp, sec } from '../lib/motion';
 
@@ -19,8 +19,9 @@ interface Props {
 }
 
 /** One line of on-screen text: slow fade with a slight upward drift, hold, fade out. */
-export function Caption({ text, from, to, y, x = 0, width = 1920, size, variant = 'line', opacity = 1, align = 'center' }: Props) {
+export function Caption({ text, from, to, y, x = 0, width, size, variant = 'line', opacity = 1, align = 'center' }: Props) {
   const frame = useCurrentFrame();
+  const frameWidth = useVideoConfig().width;
   const fadeIn = sec(0.9);
   const fadeOut = sec(0.7);
   const a = ramp(frame, from, from + fadeIn, 0, 1, easeOut);
@@ -35,7 +36,7 @@ export function Caption({ text, from, to, y, x = 0, width = 1920, size, variant 
       style={{
         position: 'absolute',
         left: x,
-        width,
+        width: width ?? frameWidth,
         top: y - fontSize * 0.7,
         textAlign: align,
         fontFamily: FONT,

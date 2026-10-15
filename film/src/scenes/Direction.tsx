@@ -6,13 +6,17 @@ import { COPY } from '../copy';
 import type { SceneProps } from '../Film';
 import { ramp, sec } from '../lib/motion';
 import { C } from '../theme';
+import { useLayout } from '../layout';
 import { clamp01 } from '../lib/motion';
 
-const SCALE = 1.24;
-const LEFT = 488;
-const RIGHT = 1432;
-const CY = 440;
-const HALF_W = 692 * SCALE * 0.5;
+/** Side by side in landscape, stacked in portrait. */
+function useSplit() {
+  const { portrait } = useLayout();
+  const scale = portrait ? 1.3 : 1.24;
+  const a = portrait ? { x: 540, y: 560 } : { x: 488, y: 440 };
+  const b = portrait ? { x: 540, y: 1250 } : { x: 1432, y: 440 };
+  return { portrait, scale, a, b, halfW: 692 * scale * 0.5, labelDy: 214 * scale + 44, captionY: portrait ? 1760 : 930 };
+}
 
 /**
  * Day clock for the comparison: it passes noon early and lingers in the afternoon,
@@ -32,26 +36,30 @@ export function Direction({ lang, duration }: SceneProps) {
   const copy = COPY[lang].direction;
   const minutes = comparisonClock(f, duration + sec(0.6));
   const dim = ramp(f, sec(3.0), sec(4.2));
-  const labelY = CY + 214 * SCALE + 44;
+  const { portrait, scale, a, b, halfW, labelDy, captionY } = useSplit();
   return (
     <Stage
       overlay={
         <>
-          <Caption text={copy.colourOnly} variant="label" from={sec(0.6)} to={duration} y={labelY} x={LEFT - HALF_W} width={HALF_W * 2} opacity={1 - 0.5 * dim} />
-          <Caption text={copy.revzen} variant="label" from={sec(0.6)} to={duration} y={labelY} x={RIGHT - HALF_W} width={HALF_W * 2} />
-          <Caption text={copy.caption} from={sec(3.4)} to={duration} y={930} size={54} />
+          <Caption text={copy.colourOnly} variant="label" from={sec(0.6)} to={duration} y={a.y + labelDy} x={a.x - halfW} width={halfW * 2} opacity={1 - 0.5 * dim} />
+          <Caption text={copy.revzen} variant="label" from={sec(0.6)} to={duration} y={b.y + labelDy} x={b.x - halfW} width={halfW * 2} />
+          <Caption text={copy.caption} from={sec(3.4)} to={duration} y={captionY} size={54} />
         </>
       }
     >
       <g opacity={1 - 0.42 * dim}>
-        <g transform={roomCamera(LEFT, CY, SCALE)}>
+        <g transform={roomCamera(a.x, a.y, scale)}>
           <CeilingRoom minutes={minutes} mode="colour" exposure={1 - 0.25 * dim} />
         </g>
       </g>
-      <g transform={roomCamera(RIGHT, CY, SCALE)}>
+      <g transform={roomCamera(b.x, b.y, scale)}>
         <CeilingRoom minutes={minutes} />
       </g>
-      <line x1="960" y1="150" x2="960" y2="730" stroke={C.lineSoft} strokeWidth="2" />
+      {portrait ? (
+        <line x1="190" y1="935" x2="890" y2="935" stroke={C.lineSoft} strokeWidth="2" />
+      ) : (
+        <line x1="960" y1="150" x2="960" y2="730" stroke={C.lineSoft} strokeWidth="2" />
+      )}
     </Stage>
   );
 }

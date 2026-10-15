@@ -5,6 +5,7 @@ import { BlurFilter, useUid } from '../components/svg';
 import type { SceneProps } from '../Film';
 import { pointsAttr } from '../lib/lattice';
 import { clamp01, noise1, rand, ramp, sec } from '../lib/motion';
+import { useLayout } from '../layout';
 
 const WIN_W = 400;
 const WIN_H = 600;
@@ -16,6 +17,7 @@ export function Heritage({ duration }: SceneProps) {
   const f = useCurrentFrame();
   const at = (a: number, b: number) => ramp(f, sec(a), sec(b));
   const id = useUid('hr');
+  const { portrait } = useLayout();
 
   const draw = at(0.3, 2.8);
   const fill = at(2.2, 4.4);
@@ -48,11 +50,11 @@ export function Heritage({ duration }: SceneProps) {
         <BlurFilter id={`${id}-b24`} blur={24} />
       </defs>
 
-      <g transform={`translate(0 ${ty.toFixed(1)})`}>
+      <g transform={`translate(${portrait ? -420 : 0} ${(ty + (portrait ? 420 : 0)).toFixed(1)})`}>
         {/* Wall and stone floor */}
         <rect x="0" y="-1100" width="1920" height={BASE_Y + 1100} fill={`url(#${id}-wall)`} />
         <StoneCourses />
-        <rect x="0" y={BASE_Y} width="1920" height="400" fill={`url(#${id}-floor)`} />
+        <rect x="0" y={BASE_Y} width="1920" height="1200" fill={`url(#${id}-floor)`} />
         <FloorJoints />
 
         {/* Light shaft from the window to the floor */}
@@ -83,7 +85,7 @@ function StoneCourses() {
 }
 
 function FloorJoints() {
-  const ys = [836, 858, 886, 922, 968, 1026];
+  const ys = [836, 858, 886, 922, 968, 1026, 1100, 1196, 1320, 1480];
   return (
     <g stroke="#1b2536" strokeWidth="1.2">
       {ys.map((y) => (
@@ -91,7 +93,7 @@ function FloorJoints() {
       ))}
       {Array.from({ length: 15 }, (_, i) => {
         const x = -400 + i * 200;
-        return <line key={i} x1={960 + (x - 960) * 0.42} y1={BASE_Y} x2={960 + (x - 960) * 1.5} y2="1080" />;
+        return <line key={i} x1={960 + (x - 960) * 0.42} y1={BASE_Y} x2={960 + (x - 960) * 4.4} y2="1780" />;
       })}
     </g>
   );

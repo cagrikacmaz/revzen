@@ -6,6 +6,7 @@ import { COPY } from '../copy';
 import type { SceneProps } from '../Film';
 import { clamp01, noise1, ramp, sec } from '../lib/motion';
 import { C } from '../theme';
+import { useLayout } from '../layout';
 
 /*
  * Four line-art interiors in one-point perspective. Room space:
@@ -238,6 +239,8 @@ function Clinic({ light }: { light: number }) {
 export function Uses({ lang, duration }: SceneProps) {
   const f = useCurrentFrame();
   const copy = COPY[lang].uses;
+  const { portrait } = useLayout();
+  const frameT = portrait ? `translate(${540 - 960 * 0.72} ${900 - 460 * 0.72}) scale(0.72)` : undefined;
   const slot = duration / 4;
   const fade = sec(0.7);
   const items = [
@@ -249,7 +252,7 @@ export function Uses({ lang, duration }: SceneProps) {
   return (
     <Stage
       overlay={items.map((it, i) => (
-        <Caption key={it.label} text={it.label} variant="label" size={34} from={Math.round(i * slot + sec(0.25))} to={Math.round((i + 1) * slot + (i === 3 ? 0 : sec(0.1)))} y={968} />
+        <Caption key={it.label} text={it.label} variant="label" size={34} from={Math.round(i * slot + sec(0.25))} to={Math.round((i + 1) * slot + (i === 3 ? 0 : sec(0.1)))} y={portrait ? 1330 : 968} />
       ))}
     >
       {items.map((it, i) => {
@@ -261,8 +264,8 @@ export function Uses({ lang, duration }: SceneProps) {
         const dx = 50 - local * 100;
         const light = 0.75 + 0.25 * Math.sin(Math.PI * local);
         return (
-          <g key={i} opacity={opacity} transform={`translate(${dx.toFixed(1)} 0)`}>
-            {it.el(light)}
+          <g key={i} opacity={opacity} transform={frameT}>
+            <g transform={`translate(${dx.toFixed(1)} 0)`}>{it.el(light)}</g>
           </g>
         );
       })}

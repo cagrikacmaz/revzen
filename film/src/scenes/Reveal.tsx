@@ -5,10 +5,12 @@ import { roomCamera, Stage } from '../components/Stage';
 import type { SceneProps } from '../Film';
 import { ramp, sec } from '../lib/motion';
 import { SFX_CUES } from '../Soundtrack';
+import { useLayout } from '../layout';
 
 /** Scene 3: the lattice lifts away and becomes the Revzen panel in the ceiling of the room. */
 export function Reveal({ duration }: SceneProps) {
   const f = useCurrentFrame();
+  const { pick, portrait } = useLayout();
   const at = (a: number, b: number) => ramp(f, sec(a), sec(b));
   const on = SFX_CUES.shimmerAt;
 
@@ -22,7 +24,7 @@ export function Reveal({ duration }: SceneProps) {
 
   return (
     <Stage>
-      <g opacity={room} transform={roomCamera(960, 548, 1.86 + 0.14 * push)}>
+      <g opacity={room} transform={roomCamera(pick(960, 540), pick(548, 960), pick(1.86 + 0.14 * push, 1.4 + 0.1 * push))}>
         <CeilingRoom
           minutes={520}
           daylight={sky}
@@ -33,10 +35,11 @@ export function Reveal({ duration }: SceneProps) {
           warmth={warmth}
           fixture={0.7 * (1 - at(on, on + 1.2))}
           city={0.55 * (1 - warmth * 0.6)}
+          cityBehind={portrait}
         />
       </g>
       {dissolve < 1 && (
-        <g transform="translate(960 840)" opacity={1 - at(1.2, 2.0)}>
+        <g transform={`translate(${pick(960, 540)} ${pick(840, 1260)})`} opacity={1 - at(1.2, 2.0)}>
           <LatticeWindow width={400} height={600} step={58} draw={1} fill={1} glow={1 - dissolve * 0.6} dissolve={dissolve} />
         </g>
       )}

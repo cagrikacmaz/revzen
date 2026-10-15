@@ -6,6 +6,7 @@ import worldDots from '../data/world-dots.json';
 import type { SceneProps } from '../Film';
 import { clamp01, easeInOut, lerp, rand, ramp } from '../lib/motion';
 import { C } from '../theme';
+import { useLayout } from '../layout';
 
 const GROUND = 1010;
 const TARGET = { x: 1012, y: 640 };
@@ -68,6 +69,7 @@ export function Opportunity({ duration }: SceneProps) {
   const id = useUid('op');
   const k = f / duration;
   const towers = useSkyline();
+  const { w, h, cx, cy, pick } = useLayout();
 
   const push = ramp(k, 0.06, 0.56);
   const toMap = ramp(k, 0.54, 0.76);
@@ -75,9 +77,9 @@ export function Opportunity({ duration }: SceneProps) {
   const fx = lerp(960, TARGET.x, push);
   const fy = lerp(540, TARGET.y, push);
   const warm = ramp(k, 0.2, 0.36);
-  const cityCam = `translate(960 540) scale(${zoom.toFixed(4)}) translate(${-fx} ${-fy})`;
+  const cityCam = `translate(${cx} ${cy}) scale(${(zoom * pick(1, 1.6)).toFixed(4)}) translate(${-fx} ${-fy})`;
   const mapScale = lerp(1.25, 1, toMap);
-  const mapCam = `translate(960 540) scale(${mapScale.toFixed(4)}) translate(-960 -540)`;
+  const mapCam = `translate(${cx} ${cy}) scale(${(mapScale * pick(1, 0.9)).toFixed(4)}) translate(${pick(-960, -1100)} ${pick(-540, -600)})`;
 
   return (
     <Stage background="#080e1a" vignette={0.6}>
@@ -100,7 +102,7 @@ export function Opportunity({ duration }: SceneProps) {
 
       {toMap < 1 && (
         <g opacity={1 - toMap}>
-          <rect x="0" y="0" width="1920" height="1080" fill={`url(#${id}-sky)`} />
+          <rect x="0" y="0" width={w} height={h} fill={`url(#${id}-sky)`} />
           <g transform={cityCam}>
             {towers.map((t, i) => (
               <g key={i}>
