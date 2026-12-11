@@ -1,0 +1,43 @@
+---
+import Cta from './Cta.astro';
+import WhatsappIcon from './WhatsappIcon.astro';
+import { dicts, type Lang } from '../i18n';
+import { whatsappUrl } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+const wa = whatsappUrl(t.ui.whatsappMessage);
+---
+
+<div class="sticky-cta" data-sticky-cta>
+  <Cta lang={lang} />
+  {
+    wa && (
+      <a class="icon-btn" href={wa} target="_blank" rel="noopener" aria-label={t.ui.whatsappCta}>
+        <WhatsappIcon />
+      </a>
+    )
+  }
+</div>
+
+<script>
+  // Shown once the hero is gone, hidden again while the form itself is on screen.
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const hero = document.getElementById('top');
+  const form = document.getElementById('contact');
+  if (bar && hero && form) {
+    const seen = new Map<Element, boolean>([
+      [hero, true],
+      [form, false],
+    ]);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting);
+      bar.classList.toggle('is-visible', ![...seen.values()].some(Boolean));
+    });
+    io.observe(hero);
+    io.observe(form);
+  }
+</script>

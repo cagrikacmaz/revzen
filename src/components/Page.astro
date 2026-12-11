@@ -1,21 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
-import Wordmark from './Wordmark.astro';
+import Footer from './Footer.astro';
+import StickyCta from './StickyCta.astro';
 import Hero from './sections/Hero.astro';
-import Why from './sections/Why.astro';
-import Product from './sections/Product.astro';
+import DarkRoom from './sections/DarkRoom.astro';
+import HowItWorks from './sections/HowItWorks.astro';
+import Installation from './sections/Installation.astro';
 import Uses from './sections/Uses.astro';
-import Market from './sections/Market.astro';
-import Progress from './sections/Progress.astro';
-import Ask from './sections/Ask.astro';
-import Profit from './sections/Profit.astro';
-import Calculator from './sections/Calculator.astro';
-import Plan from './sections/Plan.astro';
-import Terms from './sections/Terms.astro';
-import Makers from './sections/Makers.astro';
-import Next from './sections/Next.astro';
+import Projects from './sections/Projects.astro';
+import Why from './sections/Why.astro';
+import Architects from './sections/Architects.astro';
+import Specs from './sections/Specs.astro';
+import Process from './sections/Process.astro';
+import Faq from './sections/Faq.astro';
+import Contact from './sections/Contact.astro';
 import { dicts, type Lang } from '../i18n';
+import { structuredData } from '../lib/jsonld';
+import { pages } from '../lib/paths';
 
 interface Props {
   lang: Lang;
@@ -23,33 +25,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = dicts[lang];
-
-// Eyebrow numbers follow the section order.
-const n = (i: number) => String(i).padStart(2, '0');
 ---
 
-<Base lang={lang}>
+<Base lang={lang} title={t.meta.title} description={t.meta.description} paths={pages.home} jsonLd={structuredData(lang, t)}>
   <a class="skip-link" href="#main">{t.ui.skipToContent}</a>
-  <Nav lang={lang} />
+  <Nav lang={lang} paths={pages.home} />
   <main id="main" tabindex="-1">
-    <Hero t={t} />
-    <Why t={t} />
-    <Product t={t} num={n(1)} />
-    <Uses t={t} num={n(2)} />
-    <Market t={t} num={n(3)} />
-    <Progress t={t} num={n(4)} />
-    <Ask t={t} lang={lang} num={n(5)} />
-    <Profit t={t} lang={lang} num={n(6)} />
-    <Calculator t={t} lang={lang} num={n(7)} />
-    <Plan t={t} num={n(8)} />
-    <Terms t={t} num={n(9)} />
-    <Makers t={t} num={n(10)} />
-    <Next t={t} num={n(11)} />
+    <Hero lang={lang} />
+    <DarkRoom lang={lang} />
+    <HowItWorks lang={lang} />
+    <Installation lang={lang} />
+    <Uses lang={lang} />
+    <Projects lang={lang} />
+    <Why lang={lang} />
+    <Architects lang={lang} />
+    <Specs lang={lang} />
+    <Process lang={lang} />
+    <Faq lang={lang} />
+    <Contact lang={lang} />
   </main>
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <Wordmark />
-      <p>{t.footer.text}</p>
-    </div>
-  </footer>
+  <Footer lang={lang} />
+  <StickyCta lang={lang} />
 </Base>

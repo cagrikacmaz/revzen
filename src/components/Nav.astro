@@ -1,46 +1,50 @@
 ---
+import Cta from './Cta.astro';
 import Wordmark from './Wordmark.astro';
 import { dicts, otherLang, type Lang } from '../i18n';
-import { url } from '../lib/paths';
-import { whatsappUrl } from '../lib/contact';
+import { pages, url, type LangPaths } from '../lib/paths';
 
 interface Props {
   lang: Lang;
+  /** This page in both languages, for the language switch. */
+  paths: LangPaths;
 }
 
-const { lang } = Astro.props;
+const { lang, paths } = Astro.props;
 const t = dicts[lang];
 const other = otherLang(lang);
-const wa = whatsappUrl(t.ui.whatsappMessage);
+// On the home page the links stay plain anchors; legal pages lead back to it.
+const onHome = paths === pages.home;
+const home = onHome ? '' : url(pages.home[lang]);
 ---
 
 <nav class="nav" aria-label={t.ui.primaryNav} data-nav>
   <div class="wrap">
     <div class="nav__inner">
-      <a class="nav__brand" href="#top" aria-label="Revzen"><Wordmark /></a>
+      <a class="nav__brand" href={onHome ? '#top' : home} aria-label={t.ui.home}><Wordmark /></a>
       <ul class="nav__links">
-        {t.nav.map((n) => <li><a href={`#${n.id}`} data-nav-link={n.id}>{n.label}</a></li>)}
+        {t.nav.map((n) => <li><a href={`${home}#${n.id}`} data-nav-link={n.id}>{n.label}</a></li>)}
       </ul>
       <div class="nav__actions">
-        <a class="nav__action" href={wa} target="_blank" rel="noopener">{t.ui.whatsapp}</a>
         <div class="lang">
           <span aria-current="true" lang={lang}>{lang.toUpperCase()}</span>
-          <a href={url(`${other}/`)} hreflang={other} lang={other} data-lang-switch>
+          <a href={url(paths[other])} hreflang={other} lang={other} data-lang-switch>
             {other.toUpperCase()}<span class="visually-hidden" lang={lang}> ({t.ui.langSwitchLabel})</span>
           </a>
         </div>
+        <Cta lang={lang} short class="nav__cta" />
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-          {t.ui.menu}
+          <span class="visually-hidden">{t.ui.menu}</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 8h16 M4 16h16"></path>
+          </svg>
         </button>
       </div>
     </div>
     <div class="nav__menu" id="nav-menu" hidden data-nav-menu>
       <ul>
-        {t.nav.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}
+        {t.nav.map((n) => <li><a href={`${home}#${n.id}`}>{n.label}</a></li>)}
       </ul>
-      <div class="nav__menu-extra">
-        <a href={wa} target="_blank" rel="noopener">{t.ui.whatsapp}</a>
-      </div>
     </div>
   </div>
 </nav>
