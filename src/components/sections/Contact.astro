@@ -1,0 +1,118 @@
+---
+import WhatsappIcon from '../WhatsappIcon.astro';
+import { product } from '../../content/product';
+import { dicts, type Lang } from '../../i18n';
+import { whatsappUrl } from '../../lib/contact';
+import { pages, url } from '../../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+const c = t.contact;
+const wa = whatsappUrl(t.ui.whatsappMessage);
+const { email, instagram, whatsapp } = product.contact;
+const viaService = product.formEndpoint !== null;
+
+const config = {
+  lang,
+  endpoint: product.formEndpoint,
+  whatsapp,
+  message: { intro: c.messageIntro, fields: c.fields, spaces: c.spaces, mounts: c.mounts },
+  errors: c.errors,
+  text: { sending: c.sending, failed: c.failed, opened: c.whatsappOpened, retry: c.whatsappRetry },
+};
+const mountOptions = [...product.mounts, 'unsure' as const];
+---
+
+<section class="section section--deep contact" id="contact" data-section data-nav-group="contact" aria-labelledby="contact-title">
+  <div class="wrap split split--form">
+    <div>
+      <h2 class="headline" id="contact-title">{t.launch[product.launchState].contactHeading}</h2>
+      <p class="subhead">{c.lead}</p>
+      <ul class="contact__ways">
+        {
+          wa && (
+            <li>
+              <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener">
+                <WhatsappIcon />
+                {t.ui.whatsappCta}
+              </a>
+            </li>
+          )
+        }
+        {email && <li>{c.email}: <a href={`mailto:${email}`}>{email}</a></li>}
+        {instagram && <li>{c.instagram}: <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noopener">@{instagram}</a></li>}
+      </ul>
+    </div>
+
+    <div>
+      <form class="form" method="post" action={product.formEndpoint ?? undefined} data-request-form data-config={JSON.stringify(config)}>
+        <div class="field">
+          <label for="f-name">{c.fields.name}</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-phone">{c.fields.phone}</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+        <div class="field">
+          <label for="f-email">{c.fields.email} <span class="optional">({c.optional})</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="f-city">{c.fields.city}</label>
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" required />
+        </div>
+        <div class="field">
+          <label for="f-space">{c.fields.space}</label>
+          <select id="f-space" name="space" required>
+            <option value="">{c.choose}</option>
+            {Object.entries(c.spaces).map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-size">{c.fields.size} <span class="optional">({c.optional})</span></label>
+          <input id="f-size" name="size" type="text" placeholder={c.sizeHint} />
+        </div>
+        <fieldset class="field field--wide choice">
+          <legend>{c.fields.mount}</legend>
+          <div class="choice__row">
+            {
+              mountOptions.map((m) => (
+                <label>
+                  <input type="radio" name="mount" value={m} required />
+                  <span>{c.mounts[m]}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="field field--wide">
+          <label for="f-message">{c.fields.message} <span class="optional">({c.optional})</span></label>
+          <textarea id="f-message" name="message" rows="4"></textarea>
+        </div>
+        <div class="field field--wide consent">
+          <input id="f-consent" name="consent" type="checkbox" value="yes" required />
+          <label for="f-consent">{c.consent.before}<a href={url(pages.privacy[lang])} target="_blank">{c.consent.link}</a>{c.consent.after}</label>
+        </div>
+        <div class="field--wide form__submit">
+          <button class="btn btn--primary" type="submit" data-submit>{viaService ? c.submit : c.submitWhatsapp}</button>
+          {!viaService && <p class="form__hint">{c.whatsappNote}</p>}
+          <p class="form__status" role="status" data-status></p>
+        </div>
+        <noscript><p class="field--wide form__hint">{c.noscript}</p></noscript>
+      </form>
+      <div class="form-done" tabindex="-1" hidden data-done>
+        <h3 class="title">{c.successTitle}</h3>
+        <p class="muted">{c.successText}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRequestForm } from '../../scripts/request-form';
+  initRequestForm();
+</script>
