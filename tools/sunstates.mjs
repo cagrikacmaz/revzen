@@ -1,14 +1,15 @@
-// Captures the product section graphics at 08:00, 12:00, 17:00 and in colour-only mode.
+// Captures the ceiling and wall graphics at 08:00, 12:00, 17:00 and in colour-only mode.
 // Usage: node tools/sunstates.mjs [lang] [width]
 import { chromium } from 'playwright';
+import { base } from '../site.config.mjs';
 import fs from 'node:fs';
 
 const [lang = 'en', width = '1280'] = process.argv.slice(2);
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321/revzen/';
+const BASE = process.env.BASE_URL ?? `http://localhost:4321${base.replace(/\/$/, '')}/`;
 fs.mkdirSync('artifacts', { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: Number(width), height: 900 }, reducedMotion: 'reduce' });
-await page.goto(`${BASE}${lang}/#product`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}${lang}/#how`, { waitUntil: 'networkidle' });
 const mounts = page.locator('.sunclock--full .mounts');
 const shots = [];
 for (const m of ['480', '720', '1020']) {

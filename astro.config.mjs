@@ -1,9 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { site, base } from './site.config.mjs';
 
 export default defineConfig({
-  site: 'https://cagrikacmaz.github.io',
-  base: '/revzen',
+  site,
+  base,
   trailingSlash: 'always',
   output: 'static',
   build: { format: 'directory' },

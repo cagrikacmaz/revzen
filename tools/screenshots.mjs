@@ -1,9 +1,10 @@
 // Full-page screenshots and overflow check at the target widths.
 // Usage: npm run preview (port 4321) in another shell, then: node tools/screenshots.mjs
 import { chromium } from 'playwright';
+import { base } from '../site.config.mjs';
 import fs from 'node:fs';
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321/revzen/';
+const BASE = process.env.BASE_URL ?? `http://localhost:4321${base.replace(/\/$/, '')}/`;
 const widths = [360, 768, 1440];
 const langs = ['tr', 'en'];
 fs.mkdirSync('artifacts', { recursive: true });

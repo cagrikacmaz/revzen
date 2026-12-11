@@ -1,10 +1,11 @@
 // Viewport-sized slices of a page for visual review.
 // Usage: node tools/slices.mjs <lang> <width> [sliceHeight]
 import { chromium } from 'playwright';
+import { base } from '../site.config.mjs';
 import fs from 'node:fs';
 
 const [lang = 'tr', width = '360', sliceH = '1400'] = process.argv.slice(2);
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321/revzen/';
+const BASE = process.env.BASE_URL ?? `http://localhost:4321${base.replace(/\/$/, '')}/`;
 fs.mkdirSync('artifacts/slices', { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: Number(width), height: Number(sliceH) }, reducedMotion: 'reduce' });
