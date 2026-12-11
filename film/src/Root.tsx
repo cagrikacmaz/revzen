@@ -1,6 +1,6 @@
 import { Composition } from 'remotion';
 import { calculateFilmMetadata, Film, type FilmProps } from './Film';
-import { FPS } from './timing';
+import { CUSTOMER_SKIP, FPS } from './timing';
 
 export function Root() {
   return (
@@ -43,6 +43,26 @@ export function Root() {
         fps={FPS}
         durationInFrames={FPS * 80}
         defaultProps={{ lang: 'en' }}
+        calculateMetadata={calculateFilmMetadata}
+      />
+      <Composition
+        id="RevzenCustomerTR"
+        component={Film}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={FPS * 70}
+        defaultProps={{ lang: 'tr', skip: CUSTOMER_SKIP }}
+        calculateMetadata={calculateFilmMetadata}
+      />
+      <Composition
+        id="RevzenCustomerEN"
+        component={Film}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={FPS * 70}
+        defaultProps={{ lang: 'en', skip: CUSTOMER_SKIP }}
         calculateMetadata={calculateFilmMetadata}
       />
     </>

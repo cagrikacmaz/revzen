@@ -1,7 +1,7 @@
 /**
  * Normalises a rendered film to about -14 LUFS (two-pass ffmpeg loudnorm),
  * keeps the H.264 video stream as is, and checks the result with ffprobe.
- *   tsx scripts/finish.ts tr|en|tr-vertical|en-vertical
+ *   tsx scripts/finish.ts tr|en|tr-vertical|en-vertical|tr-customer|en-customer
  */
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -17,6 +17,8 @@ const NAMES = {
   en: 'revzen-intro-en.mp4',
   'tr-vertical': 'revzen-tanitim-tr-dikey.mp4',
   'en-vertical': 'revzen-intro-en-vertical.mp4',
+  'tr-customer': 'revzen-customer-tr.mp4',
+  'en-customer': 'revzen-customer-en.mp4',
 } as const;
 const lang = process.argv[2] as keyof typeof NAMES;
 if (!NAMES[lang]) throw new Error(`Usage: tsx scripts/finish.ts ${Object.keys(NAMES).join('|')}`);

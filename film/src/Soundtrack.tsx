@@ -4,7 +4,7 @@ import type { Lang } from './copy';
 import type { AudioAvailability } from './Film';
 import { MUSIC_PATH, sfxPath, voPath } from './media';
 import { clamp01, sec } from './lib/motion';
-import { FPS, type Schedule } from './timing';
+import { FPS, SCENE_KEYS, type SceneKey, type Schedule } from './timing';
 
 const MUSIC_LEVEL = 0.5;
 /** Music sits at this fraction of its level while a narration line plays. */
@@ -30,13 +30,28 @@ function duckEnvelope(frame: number, schedule: Schedule): number {
   return duck;
 }
 
-function Music({ schedule, offset }: { schedule: Schedule; offset: number }) {
+/** Overlap where the music jumps ahead in a shortened cut. */
+const SPLICE = 2.4;
+
+interface MusicProps {
+  schedule: Schedule;
+  /** Film frame where this stretch of music starts. */
+  offset: number;
+  /** Frames of the track to skip at its start. */
+  trim?: number;
+  fadeInSeconds?: number;
+  /** Film frame where this stretch has faded out, with the fade length in seconds. */
+  end: number;
+  fadeOutSeconds: number;
+}
+
+function Music({ schedule, offset, trim = 0, fadeInSeconds = 1.5, end, fadeOutSeconds }: MusicProps) {
   const local = useCurrentFrame();
   const frame = local + offset;
-  const fadeIn = clamp01(local / sec(1.5));
-  const fadeOut = clamp01((schedule.total - frame) / sec(3));
+  const fadeIn = clamp01(local / sec(fadeInSeconds));
+  const fadeOut = clamp01((end - frame) / sec(fadeOutSeconds));
   const duck = 1 - (1 - DUCK_TO) * duckEnvelope(frame, schedule);
-  return <Audio src={staticFile(MUSIC_PATH)} volume={MUSIC_LEVEL * fadeIn * fadeOut * duck} />;
+  return <Audio src={staticFile(MUSIC_PATH)} trimBefore={trim} volume={MUSIC_LEVEL * fadeIn * fadeOut * duck} />;
 }
 
 /** Effect bed that fades in and out with its scene. */
@@ -47,23 +62,44 @@ function Bed({ src, level, length }: { src: string; level: number; length: numbe
 }
 
 export function Soundtrack({ lang, schedule, audio }: { lang: Lang; schedule: Schedule; audio: AudioAvailability }) {
-  const [s1, s2, s3, , , , , , s9] = schedule.scenes;
+  const scene = (key: SceneKey) => schedule.scenes.find((s) => s.key === key)!;
+  const s1 = scene('windowless');
+  const s2 = scene('heritage');
+  const s3 = scene('reveal');
+  const s9 = scene('closing');
   const bed1 = s1.duration + sec(0.6);
   const bed2 = s2.duration + sec(0.6);
-  const musicDelay = Math.max(0, schedule.total - Math.floor(audio.musicSeconds * FPS));
+  const musicFrames = Math.floor(audio.musicSeconds * FPS);
+  const musicDelay = Math.max(0, schedule.total - musicFrames);
+  // A cut that leaves scenes out is shorter than the track: the music jumps ahead by the
+  // surplus under the closing scene, so its final chord still lands on the last frame.
+  const shortened = schedule.scenes.length < SCENE_KEYS.length;
+  const surplus = shortened ? Math.max(0, musicFrames - schedule.total) : 0;
+  const spliceFrom = s9.from - sec(SPLICE / 2);
+  const spliceTo = s9.from + sec(SPLICE / 2);
   return (
     <>
-      {audio.music && (
+      {audio.music && surplus > 0 && (
+        <>
+          <Sequence name="music" from={0} durationInFrames={spliceTo}>
+            <Music schedule={schedule} offset={0} end={spliceTo} fadeOutSeconds={SPLICE} />
+          </Sequence>
+          <Sequence name="music end" from={spliceFrom} durationInFrames={schedule.total - spliceFrom}>
+            <Music schedule={schedule} offset={spliceFrom} trim={spliceFrom + surplus} fadeInSeconds={SPLICE} end={schedule.total} fadeOutSeconds={1} />
+          </Sequence>
+        </>
+      )}
+      {audio.music && surplus === 0 && (
         // The track is sized for the Turkish cut. If a film runs longer, the music starts
         // later so its final chord still lands on the last frame.
         <Sequence name="music" from={musicDelay} durationInFrames={schedule.total - musicDelay}>
-          <Music schedule={schedule} offset={musicDelay} />
+          <Music schedule={schedule} offset={musicDelay} end={schedule.total} fadeOutSeconds={3} />
         </Sequence>
       )}
-      {schedule.scenes.map((s, i) =>
-        audio.vo[i] ? (
-          <Sequence key={s.key} name={`vo ${i + 1}`} from={s.voFrom} durationInFrames={s.voDuration + sec(0.5)}>
-            <Audio src={staticFile(voPath(lang, i))} volume={VO_LEVEL} />
+      {schedule.scenes.map((s) =>
+        audio.vo[s.line] ? (
+          <Sequence key={s.key} name={`vo ${s.line + 1}`} from={s.voFrom} durationInFrames={s.voDuration + sec(0.5)}>
+            <Audio src={staticFile(voPath(lang, s.line))} volume={VO_LEVEL} />
           </Sequence>
         ) : null,
       )}

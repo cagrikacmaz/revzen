@@ -37,6 +37,8 @@ export const estimateVoSeconds = (line: string, lang: Lang) =>
 
 export interface SceneSlot {
   key: SceneKey;
+  /** Index of the scene's narration line, which stays fixed when a cut leaves scenes out. */
+  line: number;
   from: number;
   duration: number;
   voFrom: number;
@@ -48,13 +50,17 @@ export interface Schedule {
   total: number;
 }
 
-export function buildSchedule(voSeconds: number[]): Schedule {
+/** Scenes left out of the customer cut. */
+export const CUSTOMER_SKIP: SceneKey[] = ['opportunity'];
+
+export function buildSchedule(voSeconds: number[], skip: SceneKey[] = []): Schedule {
   let from = 0;
-  const scenes = SCENE_KEYS.map((key, i) => {
+  const scenes = SCENE_KEYS.map((key, i) => ({ key, i })).filter(({ key }) => !skip.includes(key)).map(({ key, i }) => {
     const seconds = Math.max(SCENE_MIN_SECONDS[i], voSeconds[i] + VO_BREATH);
     const duration = Math.ceil(seconds * FPS);
     const slot: SceneSlot = {
       key,
+      line: i,
       from,
       duration,
       voFrom: from + Math.round(VO_LEAD * FPS),

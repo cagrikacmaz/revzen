@@ -13,6 +13,10 @@
     "render:tr-vertical": "remotion render src/index.ts RevzenTR-Vertical out/raw/revzen-tanitim-tr-dikey.mp4 --codec=h264 --audio-codec=aac && tsx scripts/finish.ts tr-vertical",
     "render:en-vertical": "remotion render src/index.ts RevzenEN-Vertical out/raw/revzen-intro-en-vertical.mp4 --codec=h264 --audio-codec=aac && tsx scripts/finish.ts en-vertical",
     "render:vertical": "npm run render:tr-vertical && npm run render:en-vertical",
+    "render:customer-tr": "remotion render src/index.ts RevzenCustomerTR out/raw/revzen-customer-tr.mp4 --codec=h264 --audio-codec=aac && tsx scripts/finish.ts tr-customer",
+    "render:customer-en": "remotion render src/index.ts RevzenCustomerEN out/raw/revzen-customer-en.mp4 --codec=h264 --audio-codec=aac && tsx scripts/finish.ts en-customer",
+    "render:customer": "npm run render:customer-tr && npm run render:customer-en",
+    "publish:web": "tsx scripts/publish-web.ts",
     "stills": "tsx scripts/stills.ts",
     "check": "tsc --noEmit && tsx scripts/check-copy.ts && tsx scripts/check-sun.ts",
     "film": "npm run audio && npm run render:all"

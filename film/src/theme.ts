@@ -1,4 +1,4 @@
-/** Design tokens from the investor site (src/styles/global.css). */
+/** Design tokens from the site (src/styles/global.css). */
 export const C = {
   bg: '#0b1220',
   bgDeep: '#070c16',

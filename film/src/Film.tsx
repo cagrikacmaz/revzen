@@ -45,6 +45,8 @@ export type AudioAvailability = {
 
 export type FilmProps = {
   lang: Lang;
+  /** Scenes to leave out, together with their narration. */
+  skip?: SceneKey[];
   schedule?: Schedule;
   audio?: AudioAvailability;
   /** Real narration lengths when known, otherwise word-rate estimates. */
@@ -58,7 +60,7 @@ export const calculateFilmMetadata: CalculateMetadataFunction<FilmProps> = async
   const voSeconds = await Promise.all(
     lines.map((line, i) => (vo[i] ? audioSeconds(voPath(props.lang, i)) : Promise.resolve(estimateVoSeconds(line, props.lang)))),
   );
-  const schedule = buildSchedule(voSeconds);
+  const schedule = buildSchedule(voSeconds, props.skip);
   const music = files.has(MUSIC_PATH);
   const musicSeconds = music ? await audioSeconds(MUSIC_PATH) : 0;
   const sfx = Object.fromEntries(SFX.map((n) => [n, files.has(sfxPath(n))])) as Record<SfxName, boolean>;
@@ -94,7 +96,7 @@ export function Film({ lang, schedule, audio }: FilmProps) {
   if (!schedule || !audio) return null;
   const tail = sec(CROSSFADE);
   return (
-    <AbsoluteFill style={{ background: C.bg }}>
+    <AbsoluteFill lang={lang} style={{ background: C.bg }}>
       {schedule.scenes.map((slot, i) => {
         const Scene = SCENES[slot.key];
         const last = i === schedule.scenes.length - 1;

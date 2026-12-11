@@ -1,7 +1,7 @@
 # Revzen product film
 
 A short motion graphics film about Revzen, rendered with [Remotion](https://www.remotion.dev)
-in Turkish and English. Visuals are React SVG components that reuse the investor site's
+in Turkish and English. Visuals are React SVG components that reuse the site's
 design tokens and its sun model (`../src/lib/sun.ts`), so light directions match the site.
 Narration, music and sound effects come from the ElevenLabs API.
 
@@ -34,6 +34,8 @@ logged or written anywhere else.
 | `npm run render:en` | Renders `out/revzen-intro-en.mp4` the same way |
 | `npm run render:all` | Both renders |
 | `npm run render:vertical` | The 1080x1920 versions: `out/revzen-tanitim-tr-dikey.mp4` and `out/revzen-intro-en-vertical.mp4` |
+| `npm run render:customer` | The customer cut in both languages: `out/revzen-customer-tr.mp4` and `out/revzen-customer-en.mp4` |
+| `npm run publish:web` | Copies the customer cut to `../public/video/` with a poster frame and captions |
 | `npm run film` | Audio (skipping existing files), then both renders |
 | `npm run stills` | Still frames from the middle of every scene into `out/stills/` (`-- vertical` for the 1080x1920 versions, `-- tr 4:0.2` for one scene at 20 %) |
 | `npm run check` | Typecheck plus the copy guard (no em dash, no prices or figures) |
@@ -57,6 +59,17 @@ audio files the film falls back to word-rate estimates (2.4 words/s TR, 2.6 EN) 
 
 - On-screen text and narration lines: `src/copy/tr.ts` and `src/copy/en.ts`.
 - After changing a narration line, regenerate it (below) so the timing follows.
+
+## Customer cut
+
+`RevzenCustomerTR` and `RevzenCustomerEN` are the films shown on the site. They leave out the
+scenes listed in `CUSTOMER_SKIP` (`src/timing.ts`) together with their narration and reuse the
+existing audio. Because the cut is shorter than the music, the track jumps ahead under the
+closing scene so its final chord still lands on the last frame.
+
+```bash
+npm run render:customer && npm run publish:web
+```
 
 ## Audio
 
