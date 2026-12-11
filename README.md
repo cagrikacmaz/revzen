@@ -1,40 +1,66 @@
-# Revzen investor site
+# Revzen site
 
-Bilingual (Turkish / English) web version of the Revzen investor presentation, October 2026.
-Built with Astro as a static site and published on GitHub Pages.
+Customer site for Revzen in Turkish and English, built with Astro as a static site and
+published on GitHub Pages.
 
-- Turkish: `/revzen/tr/`
-- English: `/revzen/en/`
-- The root `/revzen/` redirects based on the browser language (Turkish by default).
+- Turkish: `/tr/`, with `/tr/kvkk/` and `/tr/cerez/`
+- English: `/en/`, with `/en/privacy/` and `/en/cookies/`
+- The root redirects based on the browser language (Turkish by default)
 
 ## Development
 
 ```bash
 npm install
 npm run dev      # local dev server
-npm test         # calculator acceptance tests (Vitest)
+npm test         # form and specification tests (Vitest)
+npm run check    # type check
 npm run build    # static build into dist/
+npm run og       # share images, from the headlines in dist/
 ```
 
-All copy lives in `src/i18n/tr.ts` and `src/i18n/en.ts`. Components read from these files only.
-The scenario calculator logic is in `src/lib/calc.ts` and is covered by `src/lib/calc.test.ts`.
+## Where things are
 
-There is intentionally no deck download. The earlier PDF predates the Revzen name and its framing,
-so PDFs in `public/` are ignored by git until a new deck exists.
+| What | Where |
+| --- | --- |
+| Product facts, contact details, launch switches | `src/content/product.ts` |
+| Finished installations (the section appears with the first entry) | `src/content/projects.ts` |
+| Photos that replace illustrations | `src/content/visuals.ts`, files in `public/images/` |
+| All copy | `src/i18n/tr.ts` and `src/i18n/en.ts` |
+| Legal pages | `src/pages/tr/kvkk.astro`, `src/pages/tr/cerez.astro`, `src/pages/en/privacy.astro`, `src/pages/en/cookies.astro` |
+| Public address | `site.config.mjs` |
+| Product film | `film/`, see `film/README.md` |
+
+## Product facts
+
+`src/content/product.ts` is the only place for values that depend on the final product.
+A value that is `null` is not shown anywhere. Never write a spec into the copy.
+
+- `launchState`: `'prelaunch'` or `'live'`. Changes the main button, the hero eyebrow and the
+  contact heading.
+- `indexable`: `false` keeps `noindex, nofollow` on every page and `Disallow: /` in robots.txt.
+  `true` removes both, adds `sitemap.xml` and the Organization and Product structured data.
+- `formEndpoint`: when set, the form is posted there (Formspree, Web3Forms and similar). Query
+  parameters of the address are sent as form fields, which is how a Web3Forms `access_key` goes
+  in. When `null`, the form opens WhatsApp with the request written out.
+
+## Before launch
+
+1. Confirm the WhatsApp number and fill in the company details in `product.ts`.
+2. Have the four legal pages reviewed by a lawyer and fill in the bracketed placeholders.
+3. Set `launchState: 'live'` and `indexable: true`.
+
+## Custom domain
+
+1. Change `siteUrl` in `site.config.mjs`, for example to `https://revzen.com.tr`. Astro's `site`
+   and `base`, canonical links, the sitemap and share image addresses all follow from it.
+2. Add `public/CNAME` holding only the domain name, for example `revzen.com.tr`.
+3. Point the domain at GitHub Pages and set it in the repository's Pages settings.
+
+Until then the site lives under `/revzen/`, where search engines do not read `robots.txt`;
+the `noindex` tag on each page is what keeps it out of results.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: tests, Astro build, then GitHub Pages deploy.
-`site` and `base` are set in `astro.config.mjs` for the `revzen` repository name.
+Every push to `main` runs `.github/workflows/deploy.yml`: tests, Astro build, GitHub Pages.
 
-## Privacy and access: read this before sharing
-
-- Every page carries `<meta name="robots" content="noindex, nofollow">` and `robots.txt` disallows all crawling.
-  There is no sitemap and the Open Graph image contains no financial figures.
-  This keeps the site out of search results, but it is **not access control**.
-- The published GitHub Pages site is reachable by **anyone who has the link**.
-- With a public repository, the source code and every figure in it are also visible on GitHub.
-- GitHub Pro only makes the repository private. The Pages site itself stays public.
-- If real access control is needed later, the option is **Cloudflare Pages + Cloudflare Access**
-  (free tier, login with a one-time code sent by email). The `dist/` output of this project can be
-  deployed there as is, after changing `site` and `base` in `astro.config.mjs`.
+The site sets no cookies and loads nothing from other hosts.
