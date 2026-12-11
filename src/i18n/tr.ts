@@ -2,40 +2,57 @@ export const tr = {
   meta: {
     lang: 'tr',
     locale: 'tr-TR',
-    title: 'Revzen | Yatırımcı Sunumu',
-    description: 'Revzen, hareketli gün ışığı. Dinamik yapay pencere için yatırımcı sunumu.',
+    title: 'Revzen | Hareketli gün ışığı',
+    description:
+      'Penceresi olmayan odaya gün ışığı. Revzen, gün boyunca rengini, gücünü ve geliş yönünü değiştiren, tavana ya da duvara takılan bir ışık penceresi.',
   },
-  brandLine: 'Revzen, hareketli gün ışığı',
+  brandLine: 'Hareketli gün ışığı',
 
   ui: {
     skipToContent: 'İçeriğe geç',
     primaryNav: 'Ana gezinme',
-    menu: 'Bölümler',
+    footerNav: 'Alt gezinme',
+    menu: 'Menü',
     langSwitchLabel: 'Bu sayfayı İngilizce görüntüle',
+    home: 'Revzen ana sayfa',
     whatsapp: 'WhatsApp',
-    whatsappCta: "WhatsApp'tan yaz",
-    whatsappMessage: 'Merhaba, Revzen sunumu hakkında görüşmek istiyorum.',
-    conceptCaption: 'Konsept şeması, gerçek ürün fotoğrafı değildir',
-    opensInNewTab: '(yeni sekmede açılır)',
+    whatsappCta: "WhatsApp'tan yazın",
+    whatsappMessage: 'Merhaba, Revzen hakkında bilgi almak istiyorum.',
+    illustration: 'Temsili çizim',
+    rendered: 'Temsili görsel',
+  },
+
+  /** Wording that depends on product.launchState. */
+  launch: {
+    prelaunch: {
+      eyebrow: "Yakında Türkiye'de",
+      cta: 'Ön kayıt ve keşif talebi',
+      ctaShort: 'Ön kayıt',
+      contactHeading: 'İlk kurulumlar için ön kayıt',
+    },
+    live: {
+      eyebrow: '',
+      cta: 'Ücretsiz keşif iste',
+      ctaShort: 'Keşif iste',
+      contactHeading: 'Ücretsiz keşif isteyin',
+    },
   },
 
   nav: [
-    { id: 'product', label: 'Ürün' },
-    { id: 'uses', label: 'Kullanım' },
-    { id: 'market', label: 'Satış' },
-    { id: 'progress', label: 'Süreç' },
-    { id: 'ask', label: 'Yatırım' },
-    { id: 'profit', label: 'Kârlılık' },
-    { id: 'plan', label: 'Plan' },
-    { id: 'terms', label: 'Ortaklık' },
+    { id: 'how', label: 'Nasıl çalışır' },
+    { id: 'install', label: 'Montaj' },
+    { id: 'uses', label: 'Kullanım alanları' },
+    { id: 'architects', label: 'Mimarlar için' },
+    { id: 'faq', label: 'SSS' },
+    { id: 'contact', label: 'İletişim' },
   ],
 
   sun: {
-    figureLabel: 'Güneş saati: yapay pencereli oda kesitleri',
-    svgTitle: 'Tavanında yapay pencere bulunan oda kesiti',
+    figureLabel: 'Güneş saati: Revzen takılı oda kesitleri',
+    svgTitle: 'Tavanında ışık penceresi bulunan oda kesiti',
     svgDesc:
       'Tavandaki pencereden giren ışık huzmesi, zemindeki ışık izi ve bir saksı bitkisinin gölgesi. Saat değiştikçe ışığın açısı, rengi ve gölgenin yönü değişir.',
-    wallSvgTitle: 'Sol duvarında yapay pencere bulunan oda kesiti',
+    wallSvgTitle: 'Sol duvarında ışık penceresi bulunan oda kesiti',
     wallSvgDesc:
       'Duvardaki pencereden yandan giren ışık huzmesi, zemindeki ışık izi ve bir saksı bitkisinin gölgesi. Sabah ve akşam ışık alçak açıyla odanın derinliğine uzanır, öğlen pencereye yakın kalır.',
     sliderLabel: 'Günün saati',
@@ -62,19 +79,75 @@ export const tr = {
     toneOrange: 'Turuncu',
     level: '%{n}',
     valueText: 'Saat {time}, ışık {dir}, seviye {level}, ton {tone}',
+    mountCeiling: 'Tavanda',
+    mountWall: 'Duvarda',
   },
 
   hero: {
-    eyebrow: '90.000 USD yatırım planı',
-    headline: 'Işığın ötesinde. Bir güneş deneyimi.',
+    headline: 'Penceresi olmayan odaya gün ışığı.',
     subhead:
-      'Gün boyunca yalnızca rengini değil, ışığın geliş yönünü de değiştirmesi hedeflenen premium yapay pencere sisteminin Türkiye lansmanı.',
-    metrics: [
-      { value: '90.000 USD', label: 'Başlangıç yatırımı' },
-      { value: '100 gün', label: 'Numuneden ilk satışa' },
-      { value: '1.000 / 10.000', label: 'Adet senaryosu' },
+      'Revzen, gün boyunca rengini, gücünü ve geliş yönünü değiştiren bir ışık penceresi. Tavana ya da duvara takılır, odaya sabahtan akşama gerçek bir gün hissi taşır.',
+    secondary: 'Nasıl çalıştığını gör',
+  },
+
+  film: {
+    open: 'Filmi izle',
+    title: 'Revzen filmi',
+    close: 'Kapat',
+    captions: 'Türkçe altyazı',
+  },
+
+  dark: {
+    heading: 'Her evde gün ışığı almayan bir oda var.',
+    items: [
+      { icon: 'stairs', title: 'Bodrum katlar ve iç odalar' },
+      { icon: 'bath', title: 'Banyolar ve koridorlar' },
+      { icon: 'desk', title: 'Penceresiz çalışma ve toplantı alanları' },
+    ],
+    line: "Klasik bir tavan lambası odayı aydınlatır ama gün geçmez. Revzen'de saat ilerledikçe ışık da ilerler.",
+  },
+
+  how: {
+    heading: 'Işık, güneşi takip eder.',
+    stepsLabel: 'Günün üç anı',
+    steps: [
+      { minutes: 480, time: '08:00', text: 'Sabah sıcak ve alçak bir ışıkla başlar.' },
+      { minutes: 720, time: '12:00', text: 'Öğlen beyazlaşır ve yükselir.' },
+      { minutes: 1020, time: '17:00', text: 'Akşam yeniden altın rengine döner, gölgeler uzar.' },
+    ],
+    line: 'Gün döngüsü kendiliğinden işler; isterseniz sabit bir ışık da seçebilirsiniz.',
+    control: 'Kontrol: {list}.',
+  },
+
+  install: {
+    heading: 'Tavanda da, duvarda da.',
+    ceiling: {
+      title: 'Tavan',
+      text: 'Asma tavanı olan mekânlar için. Işık yukarıdan gelir, gölgeler gün boyunca odanın içinde döner.',
+      depth: 'Gerekli tavan boşluğu: {n} mm',
+      drawing: 'Tavana takılı ışık penceresinin kesit çizimi: ışık yukarıdan zemine iner.',
+    },
+    wall: {
+      title: 'Duvar',
+      text: 'Asma tavanı olmayan ya da tavanı alçak mekânlar için. Işık yandan girer, sabah ve akşam odanın derinliğine uzanır.',
+      depth: 'Gerekli derinlik: {n} mm',
+      drawing: 'Duvara takılı ışık penceresinin kesit çizimi: ışık yandan girip zemine uzanır.',
+    },
+    note: 'Kurulum, keşif sonrası ekibimiz ya da yetkili uygulayıcı tarafından yapılır; elektrik bağlantısı gerekir.',
+  },
+
+  uses: {
+    heading: 'Gün ışığının girmediği her yere.',
+    items: [
+      { icon: 'villa', title: 'Villa ve rezidans', text: 'Bodrum katlara, iç odalara ve banyolara gün ışığı hissi.' },
+      { icon: 'spa', title: 'Otel, spa ve hamam', text: 'Penceresiz ıslak hacimler, koridorlar ve dinlenme alanları daha ferah görünür.' },
+      { icon: 'office', title: 'Ofis', text: 'Toplantı odaları ve iç çalışma alanları gün boyu daha doğal aydınlanır.' },
+      { icon: 'clinic', title: 'Klinik', text: 'Bekleme ve dinlenme odalarında daha yumuşak, daha doğal bir ışık.' },
+      { icon: 'retail', title: 'Mağaza ve showroom', text: 'Ürünleriniz gün ışığına benzeyen bir ışıkta görünür.' },
     ],
   },
+
+  projects: { heading: 'Projeler' },
 
   why: {
     heading: 'Neden Revzen?',
@@ -85,286 +158,148 @@ export const tr = {
     ],
   },
 
-  product: {
-    eyebrow: 'Ne satıyoruz?',
-    headline: 'Dekoratif panel değil. Hareketli güneş hissi.',
-    thesis:
-      'Penceresiz bir odaya sadece mavi tavan değil, zamanla değişen yönlü gün ışığı deneyimi taşımak.',
-    mountHeading: 'Tavanda da, duvarda da.',
-    mountText:
-      'Revzen iki montaj seçeneğiyle tasarlanıyor. Tavan versiyonunda ışık yukarıdan gelir, gölgeler gün boyunca odanın içinde döner. Duvar versiyonunda ışık yandan girer: sabah ve akşam alçak açıyla odanın derinliğine kadar uzanır, öğlen pencerenin dibine yaklaşır. Böylece asma tavanı olmayan, kat yüksekliği sınırlı mekânlarda da aynı etki elde edilir.',
-    mountCeiling: 'Tavana montaj',
-    mountWall: 'Duvara montaj',
-    statesLabel: 'Günün üç anı',
-    stateDirection: 'Yön',
-    stateLevel: 'Işık seviyesi',
-    stateTone: 'Ton',
-    states: [
-      { time: '08:00', minutes: 480, name: 'Sabah', direction: 'Doğudan, alçak açıyla', level: 'Orta', tone: 'Sıcak amber' },
-      { time: '12:00', minutes: 720, name: 'Öğle', direction: 'Tepeden, dik', level: 'En yüksek', tone: 'Nötr beyaz' },
-      { time: '17:00', minutes: 1020, name: 'Akşam', direction: 'Batıdan, alçak açıyla', level: 'Orta', tone: 'Turuncu' },
-    ],
+  architects: {
+    heading: 'Projenize ışık penceresi ekleyin.',
+    text: 'Mimarlar, iç mimarlar ve otel projeleri için ölçüye göre planlama, keşif ve uygulama desteği veriyoruz. Teknik föy ve çizim dosyaları ürün testleri tamamlandığında paylaşılacak.',
+    items: ['Ölçü ve yerleşim planlaması', 'Teknik föy ve çizimler (yakında)', 'Uygulama ve kurulum desteği'],
+    cta: 'Proje için görüşelim',
   },
 
-  uses: {
-    eyebrow: 'Kullanım alanları',
-    headline: 'Nerelerde?',
-    items: [
-      { icon: 'villa', title: 'Villa ve rezidans', text: 'Bodrum katlar, iç odalar, banyolar' },
-      { icon: 'spa', title: 'Otel, spa ve hamam', text: 'Penceresiz ıslak hacimler ve koridorlar' },
-      { icon: 'office', title: 'Ofis', text: 'Toplantı odaları ve iç çalışma alanları' },
-      { icon: 'clinic', title: 'Klinik ve sağlık', text: 'Bekleme, tedavi ve dinlenme odaları' },
-      { icon: 'retail', title: 'Mağaza ve showroom', text: 'Işığın ürünü gösterdiği alanlar' },
-    ],
+  specs: {
+    heading: 'Teknik özellikler',
+    empty: 'Teknik değerler ürün testleri tamamlandığında burada yayınlanacak.',
+    sizes: 'Ölçüler',
+    ceilingDepth: 'Tavan montajı için gerekli boşluk',
+    wallDepth: 'Duvar montajı için gerekli derinlik',
+    power: 'Güç',
+    lumen: 'Işık akısı',
+    cct: 'Renk sıcaklığı',
+    cri: 'Renksel geriverim (CRI)',
+    control: 'Kontrol',
+    installTime: 'Kurulum süresi',
+    warranty: 'Garanti',
+    hours: '{n} saat',
+    years: '{n} yıl',
+    controls: { remote: 'uzaktan kumanda', app: 'mobil uygulama', 'wall switch': 'duvar anahtarı' },
   },
 
-  market: {
-    eyebrow: 'Satış modeli',
-    headline: 'Önce uygulamalı gösterim. Sonra ölçek.',
-    lead: 'İlk pazar Türkiye: premium mimari projeler ve dönüşüm videolarıyla beslenen doğrudan satış.',
-    channels: [
-      {
-        num: '01',
-        title: 'B2B / Proje',
-        text: 'Mimarlar, iç mimarlar, villalar, otel ve spa projeleri, butik ticari alanlar.',
-        steps: ['Demo', 'Keşif', 'Teklif', 'Proje kazanımı'],
-      },
-      {
-        num: '02',
-        title: 'Doğrudan e-ticaret',
-        text: 'Gerçek kurulum videoları, online teklif ve ödeme, performans kampanyaları.',
-        steps: [],
-      },
-      {
-        num: '03',
-        title: 'Kanal ortakları',
-        text: 'Elektrik tesisatçıları, mimarlık ofisleri, seçici distribütörler.',
-        steps: [],
-      },
-    ],
-    stepsLabel: 'Satış süreci',
-    mixTitle: 'Satış karması',
-    mix: [
-      { label: 'B2B / Proje', share: 60, display: '%60' },
-      { label: 'Doğrudan', share: 40, display: '%40' },
-    ],
-    note: 'ABD / Amazon ilk aşamada öncelik değil. Sertifikasyon, lojistik ve gerçek net marj netleştikten sonra ikinci pazar olur.',
-  },
-
-  progress: {
-    eyebrow: 'Süreç',
-    headline: 'Sürecin geldiği yer.',
-    subhead: 'Araştırma, model ve marka hazır. Sırada üretici numuneleri var.',
-    listLabel: 'Proje adımları',
-    statusDone: 'Tamamlandı',
-    statusCurrent: 'Şu an',
-    statusUpcoming: 'Sırada',
+  process: {
+    heading: 'Nasıl ilerliyoruz',
     steps: [
-      { status: 'done', title: 'Pazar ve rakip analizi', detail: 'Türkiye, ABD ve Çin' },
-      { status: 'done', title: 'İthalat, vergi ve maliyet hesabı', detail: '' },
-      { status: 'done', title: 'Üretici taraması ve kısa liste', detail: '3 üretici' },
-      { status: 'done', title: 'Finansal model ve yatırım planı', detail: '' },
-      { status: 'done', title: 'Marka', detail: 'Revzen' },
-      { status: 'done', title: 'Yatırımcı sunumu ve web sitesi', detail: '' },
-      { status: 'current', title: 'Üretici teklifleri ve numune siparişi', detail: '' },
-      { status: 'upcoming', title: 'Numune testi ve üretici seçimi', detail: '0-30 gün' },
-      { status: 'upcoming', title: 'Pilot kurulumlar', detail: '31-60 gün' },
-      { status: 'upcoming', title: 'İlk parti ve satış', detail: '61-100 gün' },
+      { title: 'Talep', text: "Formu doldurun ya da WhatsApp'tan yazın." },
+      { title: 'Keşif', text: 'Mekânı görür, tavan ya da duvar için en doğru yeri belirleriz.' },
+      { title: 'Teklif', text: 'Ölçü ve montaja göre size özel teklif hazırlarız.' },
+      { title: 'Kurulum', text: 'Kurulumu yapar, kullanımı birlikte deneriz.' },
     ],
+    warranty: 'Revzen {n} yıl garantilidir.',
   },
 
-  ask: {
-    eyebrow: 'Yatırım talebi',
-    headline: '90.000 USD. Tek, net yatırım planı.',
-    subhead:
-      'Amaç 1.000 adet almak değil; ürünü teknik olarak onaylatmak, ilk stokla pazara girmek ve satış verisi üretmek.',
-    chartTitle: 'Fon kullanımı (USD)',
-    bars: [
-      { label: 'İlk stok / ithalat, KDV hariç', value: 33000, display: '33.000 USD', reserve: false },
-      { label: 'Optik doğrulama, numuneler', value: 11000, display: '11.000 USD', reserve: false },
-      { label: 'İthalat KDV nakit tamponu', value: 11000, display: '11.000 USD', reserve: false },
-      { label: 'İlk performans kampanyaları', value: 10000, display: '10.000 USD', reserve: false },
-      { label: 'Test, uygunluk, danışmanlık', value: 8000, display: '8.000 USD', reserve: false },
-      { label: 'E-ticaret / CRM kurulumu', value: 6000, display: '6.000 USD', reserve: false },
-      { label: 'Rezerv / beklenmeyen giderler', value: 6000, display: '6.000 USD', reserve: true },
-      { label: 'Referans kurulum ve demo', value: 5000, display: '5.000 USD', reserve: false },
-    ],
-    totalLabel: 'Toplam',
-    note: 'İlk parti ≈ 60-70 adet (varsayılan ithal maliyet ≈ 480 USD/adet). Gerçek adet, teklifler ve gümrük netleştiğinde belirlenecek.',
-  },
-
-  profit: {
-    eyebrow: 'Kârlılık',
-    headline: '1.000 ve 10.000 satışta kârlılık.',
-    subhead: '12 aylık satış dönemi varsayımı. Fiyatlar KDV hariç, kurulum ayrıca fiyatlanır.',
-    scenarios: ['1.000 adet', '10.000 adet'],
-    preTax: 'Vergi öncesi kâr',
-    net: 'Net kâr',
-    margin: 'Kâr marjı (vergi öncesi)',
-    tableCaption: 'Gelir tablosu, 12 ay',
-    itemColumn: 'Kalem',
-    rows: {
-      revenue: 'Satış geliri',
-      product: 'Ürün ve ithalat',
-      channel: 'Satış, kanal ve reklam',
-      service: 'Garanti ve servis',
-      fixed: 'Sabit giderler',
-      totalCosts: 'Toplam gider',
-      preTax: 'Vergi öncesi kâr',
-      tax: 'Kurumlar vergisi %25',
-      net: 'Net kâr',
-      netPerUnit: 'Satış başına net kâr',
+  faq: {
+    heading: 'Sık sorulan sorular',
+    real: {
+      q: 'Gerçek güneş ışığı mı?',
+      a: 'Hayır. Revzen elektrikle çalışan bir aydınlatmadır, odaya gerçek güneş ışığı getirmez. LED ışık teknolojisiyle gün ışığının görünümünü ve gün içindeki hareketini yeniden oluşturur.',
     },
-    avgPrice:
-      'Ortalama satış fiyatı: 1.000 adet senaryosunda 1.070 USD (B2B 1.150 USD, direkt 950 USD, %60 / %40 karışım); 10.000 adet senaryosunda 1.000 USD.',
-    fixedTitle: 'Sabit giderlerin dağılımı',
-    fixedRows: [
-      { cells: ['Yönetim / iş geliştirme', '40 bin USD', '120 bin USD'], total: false },
-      { cells: ['Çekirdek ekip / operasyon', '42 bin USD', '500 bin USD'], total: false },
-      { cells: ['Marka, içerik / PR', '24 bin USD', '120 bin USD'], total: false },
-      { cells: ['Yazılım / veri / CRM', '20 bin USD', '170 bin USD'], total: false },
-      { cells: ['Muhasebe, hukuk, ofis', '15 bin USD', '110 bin USD'], total: false },
-      { cells: ['Müşteri ve saha destek', '24 bin USD', '230 bin USD'], total: false },
-      { cells: ['Toplam', '165 bin USD', '1,25 milyon USD'], total: true },
-    ],
-    growth:
-      '10.000 adet ölçeğinde yıllık tedarik hacmi yaklaşık 4,2 milyon USD olur; bu büyüme dönen stok, müşteri avansları ve distribütör finansmanıyla desteklenir.',
-    footnote: 'Kurumlar vergisi %25 varsayılmıştır. Finansman ve amortisman giderleri modele dahil değildir.',
+    direction: {
+      q: 'Işığın yönü gerçekten değişiyor mu?',
+      a: 'Evet, ürünün özü bu. Gün boyunca ışığın rengi, gücü ve geliş açısı birlikte değişir. Odadaki gölgeler de ışıkla birlikte yer değiştirir.',
+    },
+    fit: {
+      q: 'Tavanıma ya da duvarıma uygun mu?',
+      a: 'Bu, tavanınızdaki ya da duvarınızdaki derinliğe ve yapıya bağlı. Keşifte yerinde bakar, size en uygun montajı birlikte belirleriz.',
+    },
+    diy: {
+      q: 'Kendim takabilir miyim?',
+      a: 'Hayır. Elektrik bağlantısı gerektiği için kurulumu ekibimiz ya da yetkili bir uygulayıcı yapar.',
+    },
+    power: {
+      q: 'Ne kadar elektrik harcar?',
+      a: 'Standart bir LED armatür düzeyinde. Kesin değeri ürün föyünde paylaşacağız.',
+      known: 'Revzen {n} W güç çeker.',
+    },
+    price: {
+      q: 'Fiyatı ne kadar?',
+      a: 'Fiyat ölçüye, montaj şekline ve projeye göre değişir. Keşif sonrasında size özel bir teklif hazırlarız.',
+    },
+    cities: {
+      q: 'Hangi şehirlerde hizmet veriyorsunuz?',
+      a: 'Türkiye genelinden talep alıyoruz. Keşif planlamasını şehre göre yapıyoruz.',
+    },
+    warranty: {
+      q: 'Garanti var mı?',
+      a: 'Garanti koşullarını satış öncesinde yazılı olarak paylaşıyoruz.',
+      known: 'Evet, Revzen {n} yıl garantilidir.',
+    },
   },
 
-  calc: {
-    eyebrow: 'Senaryo hesaplayıcı',
-    headline: 'Varsayımları kendiniz değiştirin.',
-    intro: 'Baz değerler seçilen senaryodan otomatik gelir. Sonuçlar anında güncellenir.',
-    scenarioLegend: 'Senaryo',
-    scenario1000: '1.000 adet',
-    scenario10000: '10.000 adet',
-    inputsLegend: 'Varsayımlar (USD, KDV hariç)',
-    units: 'Adet',
-    price: 'Ortalama satış fiyatı',
-    landed: 'Ürün ve ithalat maliyeti (adet)',
-    channel: 'Satış ve reklam (adet)',
-    service: 'Garanti ve servis (adet)',
-    fixed: 'Yıllık sabit gider',
-    deviationLegend: 'Değişimler',
-    priceDev: 'Fiyat değişimi',
-    costDev: 'Ürün maliyeti değişimi',
-    costDevHint: 'Yalnızca ürün ve ithalat maliyetine uygulanır.',
-    presetsLabel: 'Hazır senaryolar',
-    presets: { cautious: 'Temkinli', base: 'Baz', optimistic: 'İyimser' },
-    presetTableCaption: 'Vergi öncesi kâr',
-    resultsLabel: 'Sonuçlar',
-    revenue: 'Satış geliri',
-    totalCosts: 'Toplam gider',
-    preTax: 'Vergi öncesi kâr',
-    net: 'Net kâr (%25 vergi sonrası)',
-    netPerUnit: 'Satış başına net kâr',
-    breakEven: 'Kâra geçiş noktası',
-    breakEvenText: '{n} adet satıştan sonra kâra geçilir',
-    noBreakEven: 'Bu varsayımlarla kâra geçilmez',
-    percent: '%{n}',
-    formula:
-      'Toplam gider = adet × (ürün ve ithalat + satış ve reklam + garanti ve servis) + yıllık sabit gider. Zarar durumunda vergi hesaplanmaz.',
-    note: 'Hesaplayıcı, sunumdaki modelin sadeleştirilmiş bir sürümüdür; finansman ve KDV nakit etkileri dahil değildir.',
+  contact: {
+    lead: 'Formu doldurun, mekânınızı konuşmak için sizi arayalım.',
+    email: 'E-posta',
+    instagram: 'Instagram',
+    optional: 'isteğe bağlı',
+    choose: 'Seçin',
+    fields: {
+      name: 'Ad soyad',
+      phone: 'Telefon',
+      email: 'E-posta',
+      city: 'Şehir',
+      space: 'Mekân tipi',
+      mount: 'Montaj tercihi',
+      size: 'Oda ölçüsü',
+      message: 'Mesaj',
+    },
+    sizeHint: 'Örneğin 4 x 5 metre',
+    spaces: {
+      home: 'Ev',
+      villa: 'Villa',
+      hotel: 'Otel ve spa',
+      office: 'Ofis',
+      clinic: 'Klinik',
+      shop: 'Mağaza',
+      project: 'Mimari proje',
+    },
+    mounts: { ceiling: 'Tavan', wall: 'Duvar', unsure: 'Emin değilim' },
+    consent: {
+      before: '',
+      link: 'KVKK Aydınlatma Metni',
+      after: "'ni okudum, bilgilerimin talebim için kullanılmasını kabul ediyorum.",
+    },
+    submit: 'Talebi gönder',
+    submitWhatsapp: "Talebi WhatsApp'tan gönder",
+    whatsappNote: 'Düğmeye bastığınızda WhatsApp, talebiniz yazılmış olarak açılır.',
+    sending: 'Gönderiliyor...',
+    successTitle: 'Talebiniz bize ulaştı.',
+    successText: 'En kısa sürede sizi arayacağız.',
+    whatsappOpened: 'WhatsApp açıldı. Mesajı gönderdiğinizde talebiniz bize ulaşır.',
+    whatsappRetry: "Açılmadıysa WhatsApp'ı buradan açın",
+    failed: "Talebiniz gönderilemedi. Lütfen tekrar deneyin ya da WhatsApp'tan yazın.",
+    noscript: "Form için JavaScript gerekir. Bize WhatsApp'tan da yazabilirsiniz.",
+    messageIntro: 'Merhaba, Revzen için keşif ve teklif talebim var.',
+    errors: {
+      required: 'Bu alanı doldurun.',
+      phone: 'Geçerli bir telefon numarası yazın, örneğin 0532 123 45 67.',
+      email: 'Geçerli bir e-posta adresi yazın.',
+      consent: 'Devam etmek için onayınız gerekiyor.',
+    },
   },
 
-  plan: {
-    eyebrow: 'İcra takvimi',
-    headline: 'Önce ispat. Sonra yatırımın hızlandırdığı satış.',
-    subhead: 'Sermaye aşamalı kullanılır.',
-    phases: [
-      {
-        days: 'Gün 0-30',
-        title: 'Teknik ispat',
-        scope: '3 numune / 2 üretici',
-        text: 'Açı ve gölge hareketi, güç tüketimi, sertifikasyon ve garanti doğrulanır.',
-      },
-      {
-        days: 'Gün 31-60',
-        title: 'Pilot kurulum',
-        scope: '2-4 demo kurulum',
-        text: 'Mimar, otel veya villa ortamında canlı test; fiyat pazarlığı.',
-      },
-      {
-        days: 'Gün 61-100',
-        title: 'Pazar testi',
-        scope: 'İlk parti ve siparişler',
-        text: 'E-ticaret, teklif CRM’i, dönüşüm videosu ve performans reklamları.',
-      },
-    ],
-    gateLabel: 'Kontrol noktası',
-    milestonesTitle: 'Aşama hedefleri',
-    milestones: [
-      'Işığın yön ve gölge hareketi video ve ölçümle gösterildi',
-      'İthalat ve servis süreci netleşti',
-      'İlk B2B demolarda fiyat kabulü alındı',
-      'En az bir kanalda kârlı satış',
-    ],
-  },
-
-  terms: {
-    eyebrow: 'Teklif ve şeffaflık',
-    headline: '90.000 USD şirkete girer. Ortaklık ayrıca müzakere edilir.',
-    subhead:
-      'Amaç, üçüncü bir ortağın yeni bir şirkete sermaye koyması. Pay oranı ve değerleme bu belgeyle önceden belirlenmez.',
-    equityTitle: 'Örnek, teklif değildir',
-    equityColumns: ['Yatırımcı payı', 'Yatırım sonrası değer', 'Yatırım öncesi değer'],
-    equityRows: [
-      ['%15', '600.000 USD', '510.000 USD'],
-      ['%20', '450.000 USD', '360.000 USD'],
-      ['%25', '360.000 USD', '270.000 USD'],
-    ],
-    rolesTitle: 'Sorumluluklar',
-    roles: [
-      { who: 'Kurucu', title: 'Ürün ve tedarik', text: 'Üretici, kalite, lojistik, satış operasyonu.' },
-      {
-        who: 'Kurucu',
-        title: 'Büyüme ve teknoloji',
-        text: 'Pazar araştırması, ürün yönetimi, e-ticaret / CRM, kreatif üretim ve reklam.',
-      },
-      { who: 'Yatırımcı', title: 'Sermaye', text: 'Sermaye ve anlaşılırsa yönetim desteği.' },
-    ],
-    foundersTitle: 'Kurucuların emeği',
-    foundersValue: '230.000 - 530.000 TL',
-    foundersText:
-      'Kurucuların üstlendiği araştırma, modelleme, marka ve dijital altyapı işlerinin piyasa değeri 230.000 - 530.000 TL (KDV hariç) olarak tahmin ediliyor. Bu tutar nakit sermaye olarak yazılmaz.',
-  },
-
-  makers: {
-    eyebrow: 'Aday üreticiler',
-    headline: 'Üç aday. Seçimi numune testi belirleyecek.',
-    linkLabel: 'Üreticinin sayfası',
-    cards: [
-      {
-        name: 'Pesetech',
-        city: 'Shenzhen',
-        text: '60x60 cm 80W model. Kendi sitesinden doğrudan perakende satış, distribütör programı, 5 yıl garanti.',
-        url: 'https://www.artificialsky.tech/shop/skylight-80w/',
-      },
-      {
-        name: 'Ewinlight',
-        city: 'Shenzhen',
-        text: 'Ewindow serisi. Mimari projelere odaklı B2B üretici; paneller yan yana birleştirilebiliyor. Light+Building Frankfurt katılımcısı.',
-        url: 'https://ewinlight.com/ewindow/',
-      },
-      {
-        name: 'BBier Lighting',
-        city: 'Shenzhen',
-        text: '14 yıllık OEM üretici. Düşük minimum sipariş, kendi markayla üretime esnek.',
-        url: 'https://bbiermfg.en.made-in-china.com/product/pAGRSdTyhlrj/China-Blue-Sky-LED-Skylight-Ceiling-Virtual-Natural-Sunlight-LED-Simulator-Artificial-Skylight.html',
-      },
-    ],
-    note: 'Numune ve teklif süreci bu üreticilerle yürütülecek; seçim numune testine göre yapılacak.',
-  },
-
-  next: {
-    eyebrow: 'Sonraki adım',
-    line: 'Numune ve teklif, test ve üretici seçimi, yatırım sözleşmesi.',
-    stepsLabel: 'Sonraki üç adım',
-    steps: ['Numune ve teklif', 'Test ve üretici seçimi', 'Yatırım sözleşmesi'],
+  legal: {
+    privacy: 'KVKK Aydınlatma Metni',
+    cookies: 'Çerezler',
+    back: 'Ana sayfaya dön',
+    placeholders: {
+      legalName: '[Şirket unvanı]',
+      address: '[Adres]',
+      mersis: '[MERSİS numarası]',
+      taxOffice: '[Vergi dairesi]',
+      email: '[E-posta adresi]',
+    },
   },
 
   footer: {
-    text: 'Yatırımcı sunumu, Ekim 2026. Ön teklif / gizli. Finansal tahminler bağlayıcı değildir.',
+    contactLabel: 'İletişim',
+    mersis: 'MERSİS: {n}',
+    taxOffice: 'Vergi dairesi: {n}',
+    copyright: '© 2026 Revzen',
   },
 };
