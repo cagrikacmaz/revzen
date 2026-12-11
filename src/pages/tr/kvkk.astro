@@ -1,0 +1,104 @@
+---
+/* =====================================================================
+ * Template, to be reviewed by a lawyer before launch.
+ * Company details come from src/content/product.ts; empty ones show as
+ * bracketed placeholders.
+ * ===================================================================== */
+import Legal from '../../layouts/Legal.astro';
+import { product } from '../../content/product';
+import { dicts } from '../../i18n';
+import { whatsappUrl } from '../../lib/contact';
+import { pages, url } from '../../lib/paths';
+
+const t = dicts.tr;
+const p = t.legal.placeholders;
+const { company, email } = product.contact;
+const name = company.legalName ?? p.legalName;
+const wa = whatsappUrl(t.ui.whatsappMessage);
+const viaService = product.formEndpoint !== null;
+---
+
+<Legal
+  lang="tr"
+  heading={t.legal.privacy}
+  description="Revzen keşif ve teklif formunda paylaştığınız kişisel verilerin nasıl işlendiğini anlatan aydınlatma metni."
+  paths={pages.privacy}
+>
+  <p>
+    Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, bu sitedeki form ya da WhatsApp üzerinden
+    bizimle paylaştığınız kişisel veriler hakkında sizi bilgilendirmek için hazırlanmıştır.
+  </p>
+
+  <h2>Veri sorumlusu</h2>
+  <p>
+    {name}<br />
+    {company.address ?? p.address}<br />
+    MERSİS: {company.mersis ?? p.mersis}<br />
+    Vergi dairesi: {company.taxOffice ?? p.taxOffice}
+  </p>
+
+  <h2>Hangi verileri topluyoruz</h2>
+  <ul>
+    <li>Kimlik ve iletişim: ad soyad, telefon numarası, isterseniz e-posta adresi</li>
+    <li>Talebinizle ilgili bilgiler: şehir, mekân tipi, montaj tercihi, isterseniz oda ölçüsü ve mesajınız</li>
+  </ul>
+  <p>Verileri, formu doldurduğunuzda ya da bize WhatsApp'tan yazdığınızda elektronik ortamda topluyoruz.</p>
+
+  <h2>Hangi amaçla kullanıyoruz</h2>
+  <ul>
+    <li>Talebinizi yanıtlamak ve sizinle iletişime geçmek</li>
+    <li>Keşif planlamak</li>
+    <li>Size özel teklif hazırlamak</li>
+  </ul>
+
+  <h2>Hukuki sebep</h2>
+  <p>
+    Verilerinizi, KVKK'nın 5. maddesinin 2. fıkrasının (c) bendindeki "bir sözleşmenin kurulması veya ifasıyla doğrudan
+    doğruya ilgili olması" ve 1. fıkrasındaki açık rıza hukuki sebeplerine dayanarak işliyoruz. Verdiğiniz rızayı
+    dilediğiniz zaman geri alabilirsiniz.
+  </p>
+
+  <h2>Kimlerle paylaşıyoruz</h2>
+  {
+    viaService ? (
+      <p>Form bilgileri bize bir form hizmeti sağlayıcısı aracılığıyla ulaşır. Bu hizmetin sunucuları yurt dışında olabilir.</p>
+    ) : (
+      <p>
+        Form bilgileri bu sitede saklanmaz; gönder düğmesine bastığınızda bir WhatsApp mesajına dönüşür ve siz gönderdiğinizde
+        bize ulaşır. WhatsApp'ın sunucuları yurt dışında olabilir ve WhatsApp kendi gizlilik koşullarını uygular.
+      </p>
+    )
+  }
+  <p>
+    Keşif ya da kurulum için gerekirse bilgileriniz yetkili uygulayıcımızla paylaşılabilir. Yasal yükümlülükler dışında
+    başka kişilerle paylaşılmaz.
+  </p>
+
+  <h2>Ne kadar saklıyoruz</h2>
+  <p>
+    Verilerinizi talebiniz sonuçlanana kadar saklıyoruz. Talep bir sözleşmeye dönüşürse ilgili mevzuatın öngördüğü süre
+    boyunca, dönüşmezse en fazla [saklama süresi] saklıyor, ardından siliyoruz.
+  </p>
+
+  <h2>Haklarınız</h2>
+  <p>KVKK'nın 11. maddesi uyarınca bize başvurarak:</p>
+  <ul>
+    <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
+    <li>İşlenmişse buna ilişkin bilgi isteme,</li>
+    <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+    <li>Yurt içinde ya da yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+    <li>Eksik ya da yanlış işlenmişse düzeltilmesini isteme,</li>
+    <li>Kanunun 7. maddesindeki koşullarda silinmesini ya da yok edilmesini isteme,</li>
+    <li>Düzeltme ve silme işlemlerinin verilerin aktarıldığı kişilere bildirilmesini isteme,</li>
+    <li>Yalnızca otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme,</li>
+    <li>Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini isteme</li>
+  </ul>
+  <p>haklarına sahipsiniz.</p>
+
+  <h2>Bize ulaşın</h2>
+  <p>
+    Başvurularınızı {email ? <a href={`mailto:${email}`}>{email}</a> : p.email} adresine e-postayla ya da yukarıdaki
+    adrese yazılı olarak iletebilirsiniz.{wa && <> Sorularınız için <a href={wa} target="_blank" rel="noopener">WhatsApp'tan</a> da yazabilirsiniz.</>}
+  </p>
+  <p>Çerezler hakkında bilgi için <a href={url(pages.cookies.tr)}>Çerezler</a> sayfasına bakabilirsiniz.</p>
+</Legal>

@@ -1,0 +1,20 @@
+---
+/* =====================================================================
+ * Template, to be reviewed by a lawyer before launch.
+ * ===================================================================== */
+import Legal from '../../layouts/Legal.astro';
+import { dicts } from '../../i18n';
+import { pages, url } from '../../lib/paths';
+
+const t = dicts.tr;
+---
+
+<Legal lang="tr" heading={t.legal.cookies} description="Revzen sitesi analiz ya da izleme çerezi kullanmaz." paths={pages.cookies}>
+  <p>Bu site analiz ya da izleme çerezi kullanmaz. Ziyaretinizi takip eden bir yazılım ya da reklam aracı yoktur.</p>
+  <p>Formda yazdıklarınız tarayıcınızda saklanmaz.</p>
+  <p>
+    Sitede WhatsApp gibi başka hizmetlere giden bağlantılar var. Bu bağlantılara tıkladığınızda o hizmetin kendi çerez ve
+    gizlilik koşulları geçerli olur.
+  </p>
+  <p>Kişisel verileriniz hakkında bilgi için <a href={url(pages.privacy.tr)}>{t.legal.privacy}</a> sayfasına bakabilirsiniz.</p>
+</Legal>

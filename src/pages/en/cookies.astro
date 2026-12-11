@@ -1,0 +1,20 @@
+---
+/* =====================================================================
+ * Template, to be reviewed by a lawyer before launch.
+ * ===================================================================== */
+import Legal from '../../layouts/Legal.astro';
+import { dicts } from '../../i18n';
+import { pages, url } from '../../lib/paths';
+
+const t = dicts.en;
+---
+
+<Legal lang="en" heading={t.legal.cookies} description="The Revzen site uses no analytics or tracking cookies." paths={pages.cookies}>
+  <p>This site uses no analytics or tracking cookies. Nothing on it follows your visit and there are no advertising tools.</p>
+  <p>What you type into the form is not stored in your browser.</p>
+  <p>
+    Some links lead to other services such as WhatsApp. Once you follow them, that service's own cookie and privacy terms
+    apply.
+  </p>
+  <p>To learn about your personal data, see the <a href={url(pages.privacy.en)}>{t.legal.privacy}</a>.</p>
+</Legal>

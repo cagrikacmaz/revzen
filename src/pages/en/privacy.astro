@@ -1,0 +1,103 @@
+---
+/* =====================================================================
+ * Template, to be reviewed by a lawyer before launch.
+ * Company details come from src/content/product.ts; empty ones show as
+ * bracketed placeholders.
+ * ===================================================================== */
+import Legal from '../../layouts/Legal.astro';
+import { product } from '../../content/product';
+import { dicts } from '../../i18n';
+import { whatsappUrl } from '../../lib/contact';
+import { pages, url } from '../../lib/paths';
+
+const t = dicts.en;
+const p = t.legal.placeholders;
+const { company, email } = product.contact;
+const name = company.legalName ?? p.legalName;
+const wa = whatsappUrl(t.ui.whatsappMessage);
+const viaService = product.formEndpoint !== null;
+---
+
+<Legal
+  lang="en"
+  heading={t.legal.privacy}
+  description="How Revzen handles the personal details you share in the survey and quote form."
+  paths={pages.privacy}
+>
+  <p>
+    This notice explains what happens to the personal details you share with us through the form on this site or on
+    WhatsApp. It follows the Turkish Personal Data Protection Law no. 6698 (KVKK).
+  </p>
+
+  <h2>Data controller</h2>
+  <p>
+    {name}<br />
+    {company.address ?? p.address}<br />
+    MERSIS: {company.mersis ?? p.mersis}<br />
+    Tax office: {company.taxOffice ?? p.taxOffice}
+  </p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>Identity and contact details: your name, phone number and, if you choose, your email address</li>
+    <li>Details of your request: city, type of space, mounting and, if you choose, room size and a message</li>
+  </ul>
+  <p>We collect these electronically when you fill in the form or write to us on WhatsApp.</p>
+
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To answer your request and get in touch with you</li>
+    <li>To plan a site survey</li>
+    <li>To prepare a quote for you</li>
+  </ul>
+
+  <h2>Legal basis</h2>
+  <p>
+    We process your details because they are directly related to setting up or carrying out a contract (KVKK article 5,
+    paragraph 2 (c)) and on the basis of your explicit consent (article 5, paragraph 1). You can withdraw your consent at
+    any time.
+  </p>
+
+  <h2>Who we share it with</h2>
+  {
+    viaService ? (
+      <p>The form reaches us through a form service provider, whose servers may be outside Turkey.</p>
+    ) : (
+      <p>
+        This site does not store what you enter in the form. The send button turns it into a WhatsApp message, which reaches
+        us when you send it. WhatsApp's servers may be outside Turkey and WhatsApp applies its own privacy terms.
+      </p>
+    )
+  }
+  <p>
+    If a survey or installation requires it, we may share your details with our authorised installer. We do not share them
+    with anyone else unless the law requires it.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep your details until your request is resolved. If it turns into a contract we keep them for the period the law
+    requires; if not, we keep them for no longer than [retention period] and then delete them.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>Under KVKK article 11 you can ask us:</p>
+  <ul>
+    <li>whether we process your personal data,</li>
+    <li>for information about that processing,</li>
+    <li>why your data is processed and whether it is used for that purpose,</li>
+    <li>which third parties in Turkey or abroad receive it,</li>
+    <li>to correct data that is incomplete or wrong,</li>
+    <li>to delete or destroy it under the conditions in article 7,</li>
+    <li>to tell the third parties who received it about a correction or deletion,</li>
+    <li>to review an outcome against you that comes only from automated analysis,</li>
+    <li>for compensation if unlawful processing causes you harm.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>
+    Send your request by email to {email ? <a href={`mailto:${email}`}>{email}</a> : p.email} or in writing to the address
+    above.{wa && <> For questions you can also reach us <a href={wa} target="_blank" rel="noopener">on WhatsApp</a>.</>}
+  </p>
+  <p>For cookies, see the <a href={url(pages.cookies.en)}>Cookies</a> page.</p>
+</Legal>

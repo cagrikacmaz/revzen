@@ -1,0 +1,29 @@
+---
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { dicts, type Lang } from '../i18n';
+import { pages, url, type LangPaths } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  heading: string;
+  description: string;
+  paths: LangPaths;
+}
+const { lang, heading, description, paths } = Astro.props;
+const t = dicts[lang];
+---
+
+<Base lang={lang} title={`${heading} | Revzen`} description={description} paths={paths}>
+  <a class="skip-link" href="#main">{t.ui.skipToContent}</a>
+  <Nav lang={lang} paths={paths} />
+  <main id="main" tabindex="-1">
+    <article class="wrap legal">
+      <h1 class="headline">{heading}</h1>
+      <slot />
+      <p><a href={url(pages.home[lang])}>{t.legal.back}</a></p>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Base>
