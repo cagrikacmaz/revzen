@@ -1,5 +1,6 @@
 ---
-import { url } from '../lib/paths';
+import { product } from '../content/product';
+import { absoluteUrl, url } from '../lib/paths';
 
 const tr = url('tr/');
 const en = url('en/');
@@ -10,8 +11,10 @@ const en = url('en/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    {!product.indexable && <meta name="robots" content="noindex, nofollow" />}
     <title>Revzen</title>
+    <link rel="alternate" hreflang="tr" href={absoluteUrl('tr/')} />
+    <link rel="alternate" hreflang="en" href={absoluteUrl('en/')} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <script is:inline define:vars={{ tr, en }}>
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'tr'];
@@ -26,7 +29,7 @@ const en = url('en/');
     <noscript><meta http-equiv="refresh" content={`0; url=${tr}`} /></noscript>
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1220; color: #eef2f8; font-family: system-ui, sans-serif; }
-      a { color: #ffb65c; margin: 0 0.75rem; }
+      a { color: #eef2f8; margin: 0 0.75rem; }
     </style>
   </head>
   <body>
