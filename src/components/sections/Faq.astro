@@ -1,0 +1,41 @@
+---
+import { product } from '../../content/product';
+import { dicts, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = dicts[lang].faq;
+const known = (entry: { a: string; known: string }, value: number | null) =>
+  value === null ? entry.a : entry.known.replace('{n}', String(value));
+
+const items = [
+  f.real,
+  f.direction,
+  f.fit,
+  f.diy,
+  { q: f.power.q, a: known(f.power, product.powerW) },
+  f.price,
+  f.cities,
+  { q: f.warranty.q, a: known(f.warranty, product.warrantyYears) },
+];
+---
+
+<section class="section" id="faq" data-section data-nav-group="faq" aria-labelledby="faq-title">
+  <div class="wrap split">
+    <h2 class="headline" id="faq-title">{f.heading}</h2>
+    <div class="faq">
+      {
+        items.map((item) => (
+          <details>
+            <summary>
+              <h3>{item.q}</h3>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import SectionHead from '../SectionHead.astro';
+import SunClock from '../SunClock.astro';
+import { product } from '../../content/product';
+import { dicts, type Lang } from '../../i18n';
+import { controlNames } from '../../lib/specs';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+---
+
+<section class="section" id="how" data-section data-nav-group="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <SectionHead id="how" heading={t.how.heading} />
+    <SunClock t={t} id="sun-full" variant="full" />
+    <p class="statement">{t.how.line}</p>
+    {product.control && <p class="aside">{t.how.control.replace('{list}', controlNames(t, product.control))}</p>}
+  </div>
+</section>

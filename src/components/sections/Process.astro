@@ -1,0 +1,28 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { product } from '../../content/product';
+import { dicts, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = dicts[lang].process;
+---
+
+<section class="section" id="process" data-section aria-labelledby="process-title">
+  <div class="wrap">
+    <SectionHead id="process" heading={p.heading} />
+    <ol class="process">
+      {
+        p.steps.map((s) => (
+          <li>
+            <h3 class="title">{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    {product.warrantyYears !== null && <p class="aside">{p.warranty.replace('{n}', String(product.warrantyYears))}</p>}
+  </div>
+</section>

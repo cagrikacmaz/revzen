@@ -1,0 +1,34 @@
+---
+import { product } from '../../content/product';
+import { dicts, type Lang } from '../../i18n';
+import { specRows } from '../../lib/specs';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+const rows = specRows(product, t);
+---
+
+<section class="section section--deep" id="specs" data-section aria-labelledby="specs-title">
+  <div class="wrap split">
+    <h2 class="headline" id="specs-title">{t.specs.heading}</h2>
+    {
+      rows.length === 0 ? (
+        <p class="statement statement--flush">{t.specs.empty}</p>
+      ) : (
+        <dl class="specs">
+          {rows.map((r) => (
+            <div>
+              <dt>{r.label}</dt>
+              <dd>
+                {r.chips ? r.chips.map((c) => <span class="tag">{c}</span>) : r.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+</section>

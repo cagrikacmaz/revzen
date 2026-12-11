@@ -1,0 +1,46 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Visual from '../Visual.astro';
+import MountDrawing from '../MountDrawing.astro';
+import { product } from '../../content/product';
+import { visuals } from '../../content/visuals';
+import { dicts, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+const i = t.install;
+const depths = { ceiling: product.ceilingDepthMm, wall: product.wallDepthMm };
+const number = new Intl.NumberFormat(t.meta.locale);
+---
+
+<section class="section section--deep" id="install" data-section data-nav-group="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <SectionHead id="install" heading={i.heading} />
+    <div class="install">
+      {
+        product.mounts.map((mount) => {
+          const depth = depths[mount];
+          return (
+            <article class="install__card">
+              <Visual lang={lang} image={visuals[mount]}>
+                <figure class="visual">
+                  <div class="visual__frame">
+                    <MountDrawing mount={mount} label={i[mount].drawing} />
+                  </div>
+                  <figcaption class="caption">{t.ui.illustration}</figcaption>
+                </figure>
+              </Visual>
+              <h3 class="title">{i[mount].title}</h3>
+              <p class="muted">{i[mount].text}</p>
+              {depth !== null && <p class="install__depth">{i[mount].depth.replace('{n}', number.format(depth))}</p>}
+            </article>
+          );
+        })
+      }
+    </div>
+    <p class="aside">{i.note}</p>
+  </div>
+</section>

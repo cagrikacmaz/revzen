@@ -1,15 +1,14 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import type { Dict } from '../../i18n';
+import { dicts, type Lang } from '../../i18n';
 
 interface Props {
-  t: Dict;
-  num: string;
+  lang: Lang;
 }
-const { t, num } = Astro.props;
-const u = t.uses;
+const { lang } = Astro.props;
+const u = dicts[lang].uses;
 
-// Simple line icons on a 32 x 32 grid, stroked with currentColor.
+// Line icons on a 32 x 32 grid.
 const icons: Record<string, string> = {
   villa: 'M4 15 L16 5 L28 15 M7 13 V27 H25 V13 M13 27 V19 H19 V27',
   spa: 'M5 27 H27 M7 27 V18 A9 9 0 0 1 25 18 V27 M16 9 V5 M13 18 h0.01 M16 15 h0.01 M19 18 h0.01 M16 21 h0.01',
@@ -21,16 +20,16 @@ const icons: Record<string, string> = {
 
 <section class="section" id="uses" data-section data-nav-group="uses" aria-labelledby="uses-title">
   <div class="wrap">
-    <SectionHead id="uses" num={num} eyebrow={u.eyebrow} headline={u.headline} />
+    <SectionHead id="uses" heading={u.heading} />
     <ul class="uses">
       {
         u.items.map((item) => (
           <li class="use">
-            <svg class="use__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <svg class="line-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <path d={icons[item.icon]} />
             </svg>
             <h3 class="use__title">{item.title}</h3>
-            <p class="use__text">{item.text}</p>
+            <p class="muted">{item.text}</p>
           </li>
         ))
       }

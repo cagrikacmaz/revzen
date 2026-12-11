@@ -1,36 +1,41 @@
 ---
-import Wordmark from '../Wordmark.astro';
+import Cta from '../Cta.astro';
+import FilmDialog from '../FilmDialog.astro';
 import SunClock from '../SunClock.astro';
-import type { Dict } from '../../i18n';
+import Visual from '../Visual.astro';
+import { product } from '../../content/product';
+import { visuals } from '../../content/visuals';
+import { dicts, type Lang } from '../../i18n';
 
 interface Props {
-  t: Dict;
+  lang: Lang;
 }
-const { t } = Astro.props;
-const h = t.hero;
+const { lang } = Astro.props;
+const t = dicts[lang];
+const { eyebrow } = t.launch[product.launchState];
 ---
 
 <section class="hero" id="top" data-section aria-labelledby="top-title">
   <div class="wrap hero__grid">
-    <div>
-      <div class="hero__brand">
-        <Wordmark tag="p" class="hero__wordmark" />
-        <p class="hero__brandline">{t.brandLine}</p>
+    <div class="hero__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="hero__headline" id="top-title">{t.hero.headline}</h1>
+      <p class="hero__subhead">{t.hero.subhead}</p>
+      <div class="hero__actions">
+        <Cta lang={lang} />
+        <a class="btn btn--ghost" href="#how">{t.hero.secondary}</a>
+        <button class="film-link" type="button" data-film-open>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+            <path d="M10 8.3 L16 12 L10 15.7 Z" fill="currentColor"></path>
+          </svg>
+          {t.film.open}
+        </button>
       </div>
-      <p class="eyebrow">{h.eyebrow}</p>
-      <h1 class="hero__headline" id="top-title">{h.headline}</h1>
-      <p class="hero__subhead">{h.subhead}</p>
-      <ul class="hero__metrics">
-        {
-          h.metrics.map((m) => (
-            <li class="hero__metric">
-              <span class="hero__metric-value">{m.value}</span>
-              <span class="hero__metric-label">{m.label}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
-    <SunClock t={t} id="sun-hero" variant="hero" />
+    <Visual lang={lang} image={visuals.hero}>
+      <SunClock t={t} id="sun-hero" variant="hero" />
+    </Visual>
   </div>
+  <FilmDialog lang={lang} />
 </section>

@@ -1,17 +1,14 @@
 ---
 interface Props {
-  num: string;
-  eyebrow: string;
-  headline: string;
-  subhead?: string;
   id: string;
+  heading: string;
+  text?: string;
 }
-const { num, eyebrow, headline, subhead, id } = Astro.props;
+const { id, heading, text } = Astro.props;
 ---
 
 <header class="section-head">
-  <p class="eyebrow"><span class="eyebrow__num" aria-hidden="true">{num}</span>{eyebrow}</p>
-  <h2 class="headline" id={`${id}-title`}>{headline}</h2>
-  {subhead && <p class="subhead">{subhead}</p>}
+  <h2 class="headline" id={`${id}-title`}>{heading}</h2>
+  {text && <p class="subhead">{text}</p>}
   <slot />
 </header>

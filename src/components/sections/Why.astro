@@ -1,10 +1,11 @@
 ---
-import type { Dict } from '../../i18n';
+import { dicts, type Lang } from '../../i18n';
 
 interface Props {
-  t: Dict;
+  lang: Lang;
 }
-const { t } = Astro.props;
+const { lang } = Astro.props;
+const t = dicts[lang];
 ---
 
 <section class="section section--why why" id="why" data-section aria-labelledby="why-title">

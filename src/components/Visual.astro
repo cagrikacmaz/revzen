@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../i18n';
+import { dicts } from '../i18n';
+import type { VisualImage } from '../content/visuals';
+import { url } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  /** A picture to show in place of the illustration in the slot. */
+  image: VisualImage | null;
+}
+const { lang, image } = Astro.props;
+---
+
+{
+  image ? (
+    <figure class="visual">
+      <img src={url(image.src)} width={image.width} height={image.height} alt={image.alt[lang]} loading="lazy" decoding="async" />
+      {image.kind === 'render' && <figcaption class="caption">{dicts[lang].ui.rendered}</figcaption>}
+    </figure>
+  ) : (
+    <slot />
+  )
+}

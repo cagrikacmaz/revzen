@@ -1,0 +1,57 @@
+---
+import type { Mount } from '../content/product';
+
+interface Props {
+  mount: Mount;
+  label: string;
+}
+const { mount, label } = Astro.props;
+const id = `draw-${mount}`;
+---
+
+<svg class="drawing" viewBox="0 0 560 360" role="img" aria-label={label} focusable="false">
+  <defs>
+    <linearGradient id={`${id}-v`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe2b4" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#ffe2b4" stop-opacity="0.06"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}-h`} x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ffe2b4" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#ffe2b4" stop-opacity="0.04"></stop>
+    </linearGradient>
+    <pattern id={`${id}-hatch`} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" class="drawing__hatch"></line>
+    </pattern>
+  </defs>
+
+  {
+    mount === 'ceiling' ? (
+      <g>
+        {/* Slab, hangers and the suspended ceiling with the panel in the gap */}
+        <path d="M190 104 H370 L440 320 H260 Z" fill={`url(#${id}-v)`} />
+        <rect x="30" y="24" width="500" height="22" fill={`url(#${id}-hatch)`} />
+        <path class="drawing__line" d="M30 24 H530 M30 46 H530" />
+        <path class="drawing__thin" d="M70 46 V100 M130 46 V100 M430 46 V100 M490 46 V100 M206 46 V76 M354 46 V76" />
+        <path class="drawing__line" d="M30 100 H182 M378 100 H530" />
+        <rect class="drawing__panel" x="190" y="76" width="180" height="28" />
+      </g>
+    ) : (
+      <g>
+        {/* Wall with the panel set into it, low ceiling above */}
+        <path d="M88 108 V220 L262 320 H472 Z" fill={`url(#${id}-h)`} />
+        <rect x="30" y="46" width="30" height="274" fill={`url(#${id}-hatch)`} />
+        <rect x="30" y="24" width="500" height="22" fill={`url(#${id}-hatch)`} />
+        <path class="drawing__line" d="M30 24 H530 M60 46 H530 M30 24 V320 M60 46 V320" />
+        <rect class="drawing__panel" x="60" y="108" width="28" height="112" />
+      </g>
+    )
+  }
+
+  <path class="drawing__line" d="M30 320 H530"></path>
+  <g class="drawing__line" transform={mount === 'ceiling' ? 'translate(350 320)' : 'translate(300 320)'}>
+    <path d="M-20 -34 H20 L15 0 H-15 Z"></path>
+    <path d="M0 -34 C-4 -56 -16 -72 -34 -80 C-34 -60 -20 -42 0 -34 Z"></path>
+    <path d="M0 -34 C4 -56 16 -72 34 -80 C34 -60 20 -42 0 -34 Z"></path>
+    <path d="M0 -34 C-7 -56 -6 -78 0 -96 C6 -78 7 -56 0 -34 Z"></path>
+  </g>
+</svg>

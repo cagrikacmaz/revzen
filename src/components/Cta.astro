@@ -1,0 +1,27 @@
+---
+import { dicts, type Lang } from '../i18n';
+import { product } from '../content/product';
+import { url } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  /** Adds a shorter label that takes over on narrow screens. */
+  short?: boolean;
+  class?: string;
+}
+const { lang, short = false, class: cls } = Astro.props;
+const wording = dicts[lang].launch[product.launchState];
+---
+
+<a class:list={['btn btn--primary', cls]} href={`${url(`${lang}/`)}#contact`}>
+  {
+    short ? (
+      <>
+        <span class="btn__long">{wording.cta}</span>
+        <span class="btn__short">{wording.ctaShort}</span>
+      </>
+    ) : (
+      wording.cta
+    )
+  }
+</a>

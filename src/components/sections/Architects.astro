@@ -1,0 +1,22 @@
+---
+import { dicts, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const a = dicts[lang].architects;
+---
+
+<section class="section" id="architects" data-section data-nav-group="architects" aria-labelledby="architects-title">
+  <div class="wrap split">
+    <div>
+      <h2 class="headline" id="architects-title">{a.heading}</h2>
+      <p class="subhead">{a.text}</p>
+      <a class="btn btn--ghost architects__cta" href="#contact" data-preset-space="project">{a.cta}</a>
+    </div>
+    <ul class="rules">
+      {a.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>

@@ -43,7 +43,7 @@ const labels = {
   modeNoteDirectional: s.modeNoteDirectional,
 };
 
-const quick = t.product.states;
+const quick = t.how.steps;
 const ticks = [360, 480, 720, 1020, 1200];
 const Root = full ? 'div' : 'figure';
 ---
@@ -61,18 +61,18 @@ const Root = full ? 'div' : 'figure';
     full ? (
       <div class="mounts">
         <figure class="mount">
-          <p class="mount__label">{t.product.mountCeiling}</p>
+          <p class="mount__label">{s.mountCeiling}</p>
           <div class="sunclock__stage">
             <CeilingScene id={`${id}-ceiling`} title={s.svgTitle} desc={s.svgDesc} />
           </div>
-          <figcaption class="caption">{t.ui.conceptCaption}</figcaption>
+          <figcaption class="caption">{t.ui.illustration}</figcaption>
         </figure>
         <figure class="mount">
-          <p class="mount__label">{t.product.mountWall}</p>
+          <p class="mount__label">{s.mountWall}</p>
           <div class="sunclock__stage">
             <WallScene id={`${id}-wall`} title={s.wallSvgTitle} desc={s.wallSvgDesc} />
           </div>
-          <figcaption class="caption">{t.ui.conceptCaption}</figcaption>
+          <figcaption class="caption">{t.ui.illustration}</figcaption>
         </figure>
       </div>
     ) : (
@@ -85,6 +85,7 @@ const Root = full ? 'div' : 'figure';
   <div class="sunclock__controls">
     <div class="sunclock__row">
       <label class="sunclock__label" for={`${id}-time`}>{s.sliderLabel}</label>
+      {full && <button type="button" class="chip sunclock__play" data-sc-play>{s.play}</button>}
       <output class="sunclock__time" for={`${id}-time`} data-sc-time>{formatTime(start)}</output>
     </div>
     <input
@@ -104,26 +105,16 @@ const Root = full ? 'div' : 'figure';
 
     {
       full ? (
-        <div class="sunclock__states" role="group" aria-label={t.product.statesLabel}>
+        <ol class="daysteps" aria-label={t.how.stepsLabel}>
           {quick.map((st) => (
-            <button type="button" class="state" data-sc-jump={st.minutes} aria-pressed={st.minutes === start ? 'true' : 'false'}>
-              <span class="state__time">{st.time}</span>
-              <span class="state__name">{st.name}</span>
-              <span class="state__row">
-                <span class="state__key">{t.product.stateDirection}</span>
-                <span>{st.direction}</span>
-              </span>
-              <span class="state__row">
-                <span class="state__key">{t.product.stateLevel}</span>
-                <span>{st.level}</span>
-              </span>
-              <span class="state__row">
-                <span class="state__key">{t.product.stateTone}</span>
-                <span>{st.tone}</span>
-              </span>
-            </button>
+            <li>
+              <button type="button" class="daystep" data-sc-jump={st.minutes} aria-pressed={st.minutes === start ? 'true' : 'false'}>
+                <span class="daystep__time">{st.time}</span>
+                <span class="daystep__text">{st.text}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
       ) : (
         <div class="sunclock__quick" role="group" aria-label={s.quickLabel}>
           {quick.map((st) => (
@@ -177,15 +168,12 @@ const Root = full ? 'div' : 'figure';
               <dd data-sc-read="tone">{toneName}</dd>
             </div>
           </dl>
-          <button type="button" class="chip chip--ghost" data-sc-play>
-            {s.play}
-          </button>
         </div>
       )
     }
   </div>
 
-  {!full && <figcaption class="caption">{t.ui.conceptCaption}</figcaption>}
+  {!full && <figcaption class="caption">{t.ui.illustration}</figcaption>}
 </Root>
 
 <script>

@@ -1,0 +1,33 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { projects } from '../../content/projects';
+import { dicts, type Lang } from '../../i18n';
+import { url } from '../../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+---
+
+{
+  projects.length > 0 && (
+    <section class="section" id="projects" data-section aria-labelledby="projects-title">
+      <div class="wrap">
+        <SectionHead id="projects" heading={t.projects.heading} />
+        <ul class="projects">
+          {projects.map((p) => (
+            <li>
+              <img src={url(p.image)} alt={`${p.title[lang]}, ${p.city}`} width="1200" height="900" loading="lazy" decoding="async" />
+              <h3 class="title">{p.title[lang]}</h3>
+              <p class="muted">
+                {p.city} · {t.contact.spaces[p.space]} · {t.contact.mounts[p.mount]} · {p.year}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
