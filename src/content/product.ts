@@ -47,7 +47,7 @@ export const product: Product = {
   launchState: 'prelaunch',
   indexable: false,
   contact: {
-    whatsapp: '905422176687', // confirm before launch
+    whatsapp: '905422176687',
     email: null,
     instagram: null,
     company: { legalName: null, address: null, mersis: null, taxOffice: null },

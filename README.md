@@ -45,7 +45,7 @@ A value that is `null` is not shown anywhere. Never write a spec into the copy.
 
 ## Before launch
 
-1. Confirm the WhatsApp number and fill in the company details in `product.ts`.
+1. Fill in the company details in `product.ts`.
 2. Have the four legal pages reviewed by a lawyer and fill in the bracketed placeholders.
 3. Set `launchState: 'live'` and `indexable: true`.
 
